@@ -27,7 +27,7 @@ function initAlbumPreviews() {
     if (urls.length <= 1) continue;
 
     const dots = Array.from(card.querySelectorAll<HTMLElement>('[data-preview-dot]'));
-    const coverUrl = urls[0];
+    const coverUrl = stage.getAttribute('src') || urls[0];
     let activeIdx = 0;
     let timerId = 0;
     let pointerControlled = false;

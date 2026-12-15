@@ -30,9 +30,7 @@ function initImageSkeletons() {
       parent?.classList.add('is-loaded');
       continue;
     }
-    img.classList.add('is-pending');
     const markReady = () => {
-      img.classList.remove('is-pending');
       parent?.classList.add('is-loaded');
     };
     img.addEventListener('load', markReady, { once: true });

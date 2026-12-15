@@ -1,3 +1,22 @@
+export type CoverStyle =
+  | 'canopy-editorial'
+  | 'walnut-mat'
+  | 'vinyl-obi'
+  | 'film-contact'
+  | 'horizon-band'
+  | 'cinema-poster'
+  | 'linen-folio'
+  | 'split-spread';
+
+export interface AlbumLayoutConfig {
+  /** Column span on the 12-column desktop exhibition grid (e.g. 12 = 1-col, 7/5 = 2-col, 4 = 3-col). */
+  cols: 4 | 5 | 6 | 7 | 12;
+  /** Landscape-only or square proportion (never portrait). */
+  shape: 'wide' | 'square' | 'landscape' | 'cinema';
+  /** Individual graphic cover treatment for this album. */
+  coverStyle: CoverStyle;
+}
+
 export interface ConceptMeta {
   slug: string;
   titleEn: string;
@@ -7,6 +26,7 @@ export interface ConceptMeta {
   tone: 'forest' | 'walnut' | 'meadow' | 'twilight';
   coverId: string;
   previewIds: string[];
+  layout: AlbumLayoutConfig;
 }
 
 export interface FeaturedFrameConfig {
@@ -15,8 +35,8 @@ export interface FeaturedFrameConfig {
   titleVi: string;
 }
 
-// 8 curated concept albums with bespoke square cover & quick-preview frames.
-// Edit titles, coverId, previewIds, order, or descriptions anytime without touching UI code.
+// 8 curated concept albums arranged in a custom multi-rhythm 12-column grid:
+// Row 1 (2 cols): 7 + 5  |  Row 2 (3 cols): 4 + 4 + 4  |  Row 3 (1 col): 12  |  Row 4 (2 cols): 5 + 7
 export const CONCEPTS: ConceptMeta[] = [
   {
     slug: 'dappled-canopy',
@@ -33,6 +53,7 @@ export const CONCEPTS: ConceptMeta[] = [
       'dsc04907-edited',
       'dsc04990-edited',
     ],
+    layout: { cols: 7, shape: 'wide', coverStyle: 'canopy-editorial' },
   },
   {
     slug: 'amber-room',
@@ -45,10 +66,11 @@ export const CONCEPTS: ConceptMeta[] = [
     previewIds: [
       'dsc04758',
       'dsc04756',
-      'dsc04789-edited',
       'dsc04797-edited',
-      'dsc04716-edited',
+      'dsc04752-edited',
+      'dsc04793-edited',
     ],
+    layout: { cols: 5, shape: 'square', coverStyle: 'walnut-mat' },
   },
   {
     slug: 'meadow-guitar',
@@ -65,6 +87,7 @@ export const CONCEPTS: ConceptMeta[] = [
       'dsc00146-edited',
       'dsc09978-edited',
     ],
+    layout: { cols: 4, shape: 'landscape', coverStyle: 'vinyl-obi' },
   },
   {
     slug: 'dusk-nocturne',
@@ -73,14 +96,15 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Tán cây sẫm màu lúc chập tối, ánh flash trực diện và những vệt chuyển động mơ hồ.',
     dateLabel: '06 · 12 · 2026',
     tone: 'twilight',
-    coverId: 'dsc04210-edited',
+    coverId: 'dsc04289-edited',
     previewIds: [
-      'dsc04210-edited',
+      'dsc04289-edited',
       'dsc04166-edited',
       'dsc04274-edited',
-      'dsc04289-edited',
+      'dsc04286-edited',
       'dsc04293-edited',
     ],
+    layout: { cols: 4, shape: 'landscape', coverStyle: 'film-contact' },
   },
   {
     slug: 'golden-horizon',
@@ -97,6 +121,23 @@ export const CONCEPTS: ConceptMeta[] = [
       'dsc04575-edited',
       'dsc04550-edited',
     ],
+    layout: { cols: 4, shape: 'landscape', coverStyle: 'horizon-band' },
+  },
+  {
+    slug: 'silent-glade',
+    titleEn: 'Silent Glade',
+    titleVi: 'Khoảng Lặng Xanh',
+    shortNote: 'Những khung hình lặng lẽ giữa khoảng rừng sáng, giữ lại nhịp thở chậm rãi.',
+    dateLabel: '14 · 11 · 2026',
+    tone: 'forest',
+    coverId: 'dsc00341-edited',
+    previewIds: [
+      'dsc00341-edited',
+      'dsc00004-edited',
+      'dsc00178-edited',
+      'dsc09967-edited',
+    ],
+    layout: { cols: 12, shape: 'cinema', coverStyle: 'cinema-poster' },
   },
   {
     slug: 'quiet-field',
@@ -113,6 +154,7 @@ export const CONCEPTS: ConceptMeta[] = [
       'dsc01094-edited',
       'dsc01172-edited',
     ],
+    layout: { cols: 5, shape: 'square', coverStyle: 'linen-folio' },
   },
   {
     slug: 'riverside-drift',
@@ -125,25 +167,11 @@ export const CONCEPTS: ConceptMeta[] = [
     previewIds: [
       'dsc09673-edited',
       'dsc08982-edited',
-      'dsc09167-edited',
       'dsc09614-edited',
+      'dsc09167-edited',
       'dsc08327-edited',
     ],
-  },
-  {
-    slug: 'silent-glade',
-    titleEn: 'Silent Glade',
-    titleVi: 'Khoảng Lặng Xanh',
-    shortNote: 'Những khung hình lặng lẽ giữa khoảng rừng sáng, giữ lại nhịp thở chậm rãi.',
-    dateLabel: '14 · 11 · 2026',
-    tone: 'forest',
-    coverId: 'dsc00004-edited',
-    previewIds: [
-      'dsc00004-edited',
-      'dsc00341-edited',
-      'dsc00178-edited',
-      'dsc09967-edited',
-    ],
+    layout: { cols: 7, shape: 'wide', coverStyle: 'split-spread' },
   },
 ];
 
