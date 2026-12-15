@@ -84,7 +84,6 @@ const picks = [
 
         <div class="banner-side-type" aria-hidden="true">
           <span class="side-type-main">{SITE.intro.bannerCaption}</span>
-          <span class="side-type-sub">{SITE.intro.themes}</span>
         </div>
       </div>
 
@@ -352,6 +351,9 @@ const picks = [
     line-height: 1.78;
     color: var(--color-linen-soft);
     max-width: 52ch;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
   }
 
   .intro-footer-line {
@@ -388,15 +390,15 @@ const picks = [
 
   .carousel-bleed-word {
     position: absolute;
-    top: clamp(-2.75rem, -3.9vw, -1.6rem);
-    left: clamp(-2.6rem, -3.4vw, -0.75rem);
+    top: clamp(-4.1rem, -5.6vw, -2.5rem);
+    left: clamp(-2.8rem, -3.6vw, -0.85rem);
     z-index: 6;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(3.3rem, 6.2vw, 5.75rem);
-    line-height: 0.88;
-    letter-spacing: -0.03em;
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    font-size: clamp(4.3rem, 8.4vw, 7.6rem);
+    line-height: 0.92;
+    letter-spacing: 0.005em;
     color: var(--color-linen-bright);
     text-shadow:
       0 14px 36px rgba(9, 14, 10, 0.72),
@@ -515,9 +517,9 @@ const picks = [
     }
 
     .carousel-bleed-word {
-      top: -1.65rem;
-      left: -0.45rem;
-      font-size: clamp(2.85rem, 11vw, 4.2rem);
+      top: -2.45rem;
+      left: -0.4rem;
+      font-size: clamp(3.6rem, 13.5vw, 5.2rem);
     }
   }
 

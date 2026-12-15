@@ -11,6 +11,8 @@ export const SITE = {
 
   hero: {
     lead: 'Capturing sunlit afternoons, shaded green canopies, and quiet, unforced moments — made especially for anyone who feels camera-shy.',
+    focusLabel: 'Practice',
+    focusValue: 'Candid Portraits & Stories',
     primaryCta: 'Featured Frames',
     secondaryCta: 'Concept Archive',
   },
@@ -50,7 +52,7 @@ export const SITE = {
     headingEn: 'Notes & Booking',
     headingSub: 'A few gentle notes before we shoot',
     intro:
-      "I'm Thúy Vy (Vuyfoto), photographing solo concepts, natural couples, and graduation groups in Saigon — unhurried, approachable, and kept at student-friendly rates.",
+      "If a mood, color palette, or quiet story here stays with you, I'd love to build a session around your own pace. Reach out anytime with a moodboard, a favorite song, or even just a rough idea—we'll shape the rest together.",
     notes: [
       {
         label: "Who It's For",

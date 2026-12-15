@@ -15,6 +15,7 @@
     "@fontsource/be-vietnam-pro": "^5.2.5",
     "@fontsource/jetbrains-mono": "^5.2.5",
     "@fontsource/spectral": "^5.2.5",
+    "@fontsource/windsong": "^5.3.1",
     "astro": "^5.5.0"
   },
   "devDependencies": {

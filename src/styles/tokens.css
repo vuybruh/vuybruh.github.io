@@ -29,6 +29,7 @@
 
   /* Typography */
   --font-display: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-script: 'WindSong', 'Spectral', Georgia, cursive;
   --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
