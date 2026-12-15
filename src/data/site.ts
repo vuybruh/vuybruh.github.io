@@ -18,8 +18,12 @@ export const SITE = {
   intro: {
     greetingPrefix: 'Hi, I am',
     name: 'Nguyễn Hồng Thúy Vy',
-    bio: 'A photographer capturing raw moments and multifaceted beauty across goth, street, and nature. Weaving artistry with visual storytelling, I craft frames that linger—where every shot echoes authenticity, depth, and soul.',
+    bioParagraphs: [
+      'A photographer capturing raw moments and multifaceted beauty across goth, street, and nature. Weaving artistry with visual storytelling, I craft frames that linger—where every shot echoes authenticity, depth, and soul.',
+      'From moody silhouettes beneath overcast city wires to sunlit alleyways and deep woodland hush, I chase the quiet pulse between shadow and warmth—holding space for every frame to feel unscripted, intimate, and unmistakably real.',
+    ],
     themes: 'Goth · Street · Nature',
+    bannerCaption: 'Portrait & Visual Journal',
   },
 
   featured: {

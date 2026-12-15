@@ -15,193 +15,343 @@ const banner = mePhotos['banner'];
 const picks = [
   {
     photo: mePhotos['pick1'],
+    title: 'Behind the Compact',
+    tag: 'STREET · MEMORIES',
     alt: 'Nguyễn Hồng Thúy Vy holding a compact camera in a conical hat — Vuyfoto',
-    position: '50% 34%',
-    label: 'Pick 1',
+    position: '50% 48%',
   },
   {
     photo: mePhotos['pick2'],
+    title: 'Sunlit Hillside Walk',
+    tag: 'STREET · DRIFT',
     alt: 'Walking along a sunlit hillside street with a green scarf — Vuyfoto',
-    position: '50% 45%',
-    label: 'Pick 2',
+    position: '50% 48%',
   },
   {
     photo: mePhotos['pick3'],
+    title: 'Beneath the Wires',
+    tag: 'GOTH · SKY',
     alt: 'Looking up at overcast utility lines in quiet twilight — Vuyfoto',
-    position: '50% 42%',
-    label: 'Pick 3',
+    position: '50% 44%',
   },
   {
     photo: mePhotos['pick4'],
+    title: 'Timber & Emerald Water',
+    tag: 'NATURE · STILLNESS',
     alt: 'Seated beside a wooden A-frame cabin along emerald water and misty hills — Vuyfoto',
-    position: '50% 50%',
-    label: 'Pick 4',
+    position: '50% 52%',
   },
-].filter((item): item is { photo: MePhotoItem; alt: string; position: string; label: string } =>
-  Boolean(item.photo),
+  {
+    photo: mePhotos['pick5'],
+    title: 'Deep Pine Silence',
+    tag: 'NATURE · GOTH',
+    alt: 'Solitary figure on a dark pine woodland path — Vuyfoto',
+    position: '50% 72%',
+  },
+  {
+    photo: mePhotos['pick6'],
+    title: 'After Hours Glow',
+    tag: 'STREET · NIGHT',
+    alt: 'Framing city lights from a dark stairway beneath a glowing streetlamp — Vuyfoto',
+    position: '50% 45%',
+  },
+  {
+    photo: mePhotos['pick7'],
+    title: 'Quiet Frequency',
+    tag: 'GOTH · YOUTH',
+    alt: 'Resting beside green grass with silver headphones and dark sailor ribbon — Vuyfoto',
+    position: '50% 42%',
+  },
+  {
+    photo: mePhotos['pick8'],
+    title: 'Carved Wood Mirror',
+    tag: 'INTIMATE · STUDY',
+    alt: 'Mirror reflection inside a warm wooden room with forest-green scarf — Vuyfoto',
+    position: '50% 42%',
+  },
+].filter(
+  (item): item is { photo: MePhotoItem; title: string; tag: string; alt: string; position: string } =>
+    Boolean(item.photo),
 );
 ---
 
 <section id="about" class="intro-section" aria-label="About Nguyễn Hồng Thúy Vy">
-  <div class="container intro-stack">
-    {/* Row 1: Avatar beside wide Banner */}
-    <div class="intro-visual-pair" data-reveal>
-      {avatar && (
-        <figure class="intro-avatar-frame img-skeleton-dark">
-          <img
-            src={withBase(avatar.src)}
-            width={avatar.width}
-            height={avatar.height}
-            alt="Nguyễn Hồng Thúy Vy holding her camera in a convex mirror — Vuyfoto"
-            loading="eager"
-            decoding="sync"
-            data-fade-img
-          />
-        </figure>
-      )}
+  {/* Full-bleed atmospheric banner stretching edge-to-edge behind heading & avatar */}
+  <div class="intro-banner-stage">
+    {banner && (
+      <div class="banner-backdrop img-skeleton-dark" aria-hidden="true">
+        <img
+          src={withBase(banner.src)}
+          width={banner.width}
+          height={banner.height}
+          alt=""
+          loading="eager"
+          decoding="sync"
+          data-fade-img
+        />
+        <div class="banner-fade-mask"></div>
+      </div>
+    )}
 
-      {banner && (
-        <figure class="intro-banner-frame img-skeleton-dark">
-          <img
-            src={withBase(banner.src)}
-            width={banner.width}
-            height={banner.height}
-            alt="Nguyễn Hồng Thúy Vy in a shaded foliage alley overlooking the river — Vuyfoto"
-            loading="eager"
-            decoding="sync"
-            data-fade-img
-          />
-        </figure>
-      )}
-    </div>
-
-    {/* Row 2: Greeting & Bio on left + Draggable Auto-Sliding 4-Photo Carousel on right */}
-    <div class="intro-body-grid">
-      <div class="intro-copy" data-reveal>
+    <div class="container banner-foreground">
+      {/* Top Title overlaid over the blended banner */}
+      <div class="intro-top-header" data-reveal>
         <h2 class="intro-heading">
           <span class="intro-greeting">{SITE.intro.greetingPrefix}</span>
           <em class="intro-name">{SITE.intro.name}</em>
         </h2>
 
-        <p class="intro-bio">{SITE.intro.bio}</p>
-
-        <div class="intro-footer-line">
-          <span>{SITE.intro.themes}</span>
-          <span class="intro-dot-sep" aria-hidden="true">·</span>
-          <span>{SITE.location}</span>
+        <div class="banner-side-type" aria-hidden="true">
+          <span class="side-type-main">{SITE.intro.bannerCaption}</span>
+          <span class="side-type-sub">{SITE.intro.themes}</span>
         </div>
       </div>
 
-      {picks.length > 0 && (
-        <div class="intro-carousel" data-intro-carousel aria-roledescription="carousel" aria-label="Personal picks">
-          <div class="carousel-viewport" data-carousel-viewport>
-            <div class="carousel-track" data-carousel-track>
-              {picks.map((item, idx) => (
-                <div class="carousel-slide" data-carousel-slide={idx}>
-                  <div class="slide-frame img-skeleton-dark">
-                    <img
-                      src={withBase(item.photo.src)}
-                      width={item.photo.width}
-                      height={item.photo.height}
-                      alt={item.alt}
-                      style={`object-position: ${item.position};`}
-                      loading="eager"
-                      decoding="sync"
-                      draggable="false"
-                      data-fade-img
-                    />
+      {/* Avatar overlapping in front of the full-width banner */}
+      <div class="banner-avatar-row">
+        {avatar && (
+          <figure class="intro-avatar-card img-skeleton-dark">
+            <img
+              src={withBase(avatar.src)}
+              width={avatar.width}
+              height={avatar.height}
+              alt="Nguyễn Hồng Thúy Vy holding her camera in a convex mirror — Vuyfoto"
+              loading="eager"
+              decoding="sync"
+              data-fade-img
+            />
+            <figcaption class="avatar-overlay-mark" aria-hidden="true">
+              <span>{SITE.brand}</span>
+              <span>{SITE.handle}</span>
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  </div>
+
+  {/* Lower Editorial Row: Expanded Bio + 8-Photo Draggable Carousel with Overlaid Typography */}
+  <div class="container intro-body-grid">
+    <div class="intro-copy" data-reveal>
+      <div class="intro-paragraphs">
+        {SITE.intro.bioParagraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+
+      <div class="intro-footer-line">
+        <span>{SITE.intro.themes}</span>
+        <span class="intro-dot-sep" aria-hidden="true">·</span>
+        <span>{SITE.location}</span>
+      </div>
+    </div>
+
+    {picks.length > 0 && (
+      <div class="intro-carousel" data-intro-carousel aria-roledescription="carousel" aria-label="Personal visual diary">
+        <div class="carousel-viewport" data-carousel-viewport>
+          <div class="carousel-track" data-carousel-track>
+            {picks.map((item, idx) => (
+              <div class="carousel-slide" data-carousel-slide={idx}>
+                <div class="slide-frame img-skeleton-dark">
+                  <img
+                    src={withBase(item.photo.src)}
+                    width={item.photo.width}
+                    height={item.photo.height}
+                    alt={item.alt}
+                    style={`object-position: ${item.position};`}
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding={idx < 3 ? 'sync' : 'async'}
+                    draggable="false"
+                    data-fade-img
+                  />
+                  <div class="slide-vignette" aria-hidden="true"></div>
+                  <div class="slide-overlay-type">
+                    <span class="slide-tag">{item.tag}</span>
+                    <span class="slide-title">{item.title}</span>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div class="carousel-dots" role="tablist" aria-label="Choose slide">
-            {picks.map((item, idx) => (
-              <button
-                type="button"
-                class={`carousel-dot ${idx === 0 ? 'is-active' : ''}`}
-                role="tab"
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                aria-label={`Show ${item.label}`}
-                data-carousel-dot={idx}
-              />
+              </div>
             ))}
           </div>
         </div>
-      )}
-    </div>
+
+        <div class="carousel-dots" role="tablist" aria-label="Choose photo">
+          {picks.map((item, idx) => (
+            <button
+              type="button"
+              class={`carousel-dot ${idx === 0 ? 'is-active' : ''}`}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-label={`Show ${item.title}`}
+              data-carousel-dot={idx}
+            />
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>
 
 <style>
   .intro-section {
     position: relative;
-    padding-top: clamp(4.5rem, 7.5vw, 6.5rem);
-    padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
-    background: linear-gradient(180deg, #231b15 0%, #19241c 52%, #231b15 100%);
+    background: linear-gradient(180deg, #231b15 0%, #19241c 56%, #231b15 100%);
     color: var(--color-linen-bright);
-    border-top: 1px solid var(--border-dark);
+    padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
   }
 
-  .intro-stack {
+  /* Full-Bleed Blended Banner Stage */
+  .intro-banner-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(380px, 44vw, 520px);
     display: flex;
-    flex-direction: column;
-    gap: clamp(2.25rem, 4.5vw, 3.75rem);
-  }
-
-  /* Row 1: Avatar & Banner side-by-side at matched height */
-  .intro-visual-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 4.1fr) minmax(0, 7.9fr);
-    gap: clamp(1rem, 2vw, 1.75rem);
     align-items: stretch;
-  }
-
-  .intro-avatar-frame,
-  .intro-banner-frame {
-    margin: 0;
-    border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 1px solid rgba(244, 237, 226, 0.16);
-    box-shadow: var(--shadow-plate-dark);
-    background-color: var(--color-wood-walnut);
   }
 
-  .intro-avatar-frame {
-    aspect-ratio: 1 / 1;
+  .banner-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
   }
 
-  .intro-banner-frame {
-    aspect-ratio: 16 / 9;
-  }
-
-  @media (min-width: 821px) {
-    .intro-avatar-frame,
-    .intro-banner-frame {
-      aspect-ratio: auto;
-      height: clamp(290px, 28vw, 410px);
-    }
-  }
-
-  .intro-avatar-frame img {
+  .banner-backdrop img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: 50% 48%;
   }
 
-  .intro-banner-frame img {
+  /* Seamless soft top fade from Hero (#231b15) and bottom fade into deep forest (#19241c) */
+  .banner-fade-mask {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        #231b15 0%,
+        rgba(35, 27, 21, 0.82) 15%,
+        rgba(24, 33, 26, 0.34) 44%,
+        rgba(25, 36, 28, 0.62) 76%,
+        #19241c 100%
+      ),
+      linear-gradient(90deg, rgba(20, 30, 23, 0.62) 0%, rgba(20, 30, 23, 0.14) 55%, rgba(20, 30, 23, 0.48) 100%);
+  }
+
+  .banner-foreground {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(3.5rem, 6.5vw, 5.5rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .intro-top-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .intro-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12em;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 24px rgba(10, 15, 11, 0.55);
+  }
+
+  .intro-greeting {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 300;
+    color: var(--color-amber-sun);
+  }
+
+  .intro-name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 4.3vw, 3.85rem);
+    color: var(--color-linen-bright);
+  }
+
+  .banner-side-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+    text-align: right;
+    padding-bottom: 0.35rem;
+    text-shadow: 0 2px 14px rgba(10, 15, 11, 0.65);
+  }
+
+  .side-type-main {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--color-linen-bright);
+  }
+
+  .side-type-sub {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-sage-mist);
+  }
+
+  /* Avatar sitting cleanly in front of the full-bleed banner */
+  .banner-avatar-row {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .intro-avatar-card {
+    position: relative;
+    margin: 0;
+    width: clamp(190px, 21vw, 260px);
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid rgba(244, 237, 226, 0.28);
+    box-shadow: 0 24px 56px rgba(9, 14, 10, 0.62), 0 4px 14px rgba(9, 14, 10, 0.35);
+    background-color: var(--color-wood-walnut);
+  }
+
+  .intro-avatar-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 52%;
+    object-position: 50% 48%;
   }
 
-  /* Row 2: Copy + 4-Photo Draggable Carousel */
+  .avatar-overlay-mark {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.5rem 0.75rem 0.55rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(15, 22, 17, 0.86) 100%);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--color-linen-soft);
+  }
+
+  /* Lower Content Row: Expanded Bio + 8-Slide Carousel */
   .intro-body-grid {
+    margin-top: clamp(2rem, 4vw, 3.25rem);
     display: grid;
-    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
     align-items: center;
     gap: clamp(2rem, 5vw, 4.5rem);
   }
@@ -212,31 +362,10 @@ const picks = [
     align-items: flex-start;
   }
 
-  .intro-heading {
+  .intro-paragraphs {
     display: flex;
     flex-direction: column;
-    gap: 0.14em;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-  }
-
-  .intro-greeting {
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-    font-weight: 300;
-    color: var(--color-sage-mist);
-  }
-
-  .intro-name {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(2.15rem, 3.8vw, 3.35rem);
-    color: var(--color-linen-bright);
-  }
-
-  .intro-bio {
-    margin-top: var(--space-5);
+    gap: var(--space-4);
     font-size: clamp(0.98rem, 1.15vw, 1.06rem);
     font-weight: 300;
     line-height: 1.78;
@@ -262,7 +391,7 @@ const picks = [
     color: var(--color-amber-sun);
   }
 
-  /* 4-Photo Auto-Sliding Draggable Carousel */
+  /* 8-Photo Auto-Sliding Draggable Carousel with Overlaid Typography */
   .intro-carousel {
     display: flex;
     flex-direction: column;
@@ -305,6 +434,7 @@ const picks = [
   }
 
   .slide-frame {
+    position: relative;
     width: 100%;
     aspect-ratio: 3 / 2;
     overflow: hidden;
@@ -318,17 +448,55 @@ const picks = [
     display: block;
   }
 
-  /* 4 Dots Indicator Below */
+  .slide-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 42%, rgba(14, 21, 16, 0.82) 100%);
+    pointer-events: none;
+  }
+
+  .slide-overlay-type {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.1rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    pointer-events: none;
+  }
+
+  .slide-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+    color: var(--color-linen-bright);
+    line-height: 1.1;
+    text-shadow: 0 2px 12px rgba(10, 15, 11, 0.6);
+  }
+
+  .slide-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--color-amber-sun);
+    white-space: nowrap;
+    order: 2;
+  }
+
+  /* 8 Dots Indicator Below */
   .carousel-dots {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
+    gap: 0.48rem;
   }
 
   .carousel-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     padding: 0;
     border-radius: var(--radius-pill);
     border: 1px solid rgba(244, 237, 226, 0.34);
@@ -346,28 +514,40 @@ const picks = [
   }
 
   .carousel-dot.is-active {
-    width: 28px;
+    width: 26px;
     background-color: var(--color-amber-sun);
     border-color: var(--color-amber-sun);
   }
 
-  @media (max-width: 820px) {
-    .intro-visual-pair {
-      grid-template-columns: 1fr;
-      gap: 1rem;
+  @media (max-width: 860px) {
+    .intro-banner-stage {
+      min-height: 360px;
     }
 
-    .intro-avatar-frame {
-      aspect-ratio: 4 / 3;
-    }
-
-    .intro-banner-frame {
-      aspect-ratio: 16 / 10;
+    .banner-side-type {
+      align-items: flex-start;
+      text-align: left;
     }
 
     .intro-body-grid {
       grid-template-columns: 1fr;
       gap: var(--space-6);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .intro-avatar-card {
+      width: 170px;
+    }
+
+    .slide-overlay-type {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+
+    .slide-tag {
+      order: 0;
     }
   }
 

@@ -1609,5 +1609,33 @@ export const ME_PHOTOS: Record<string, MePhotoItem> = {
     "width": 1440,
     "height": 960,
     "aspectRatio": 1.5
+  },
+  "pick5": {
+    "id": "pick5",
+    "src": "photos/me/pick5.webp",
+    "width": 854,
+    "height": 1280,
+    "aspectRatio": 0.667
+  },
+  "pick6": {
+    "id": "pick6",
+    "src": "photos/me/pick6.webp",
+    "width": 1280,
+    "height": 720,
+    "aspectRatio": 1.778
+  },
+  "pick7": {
+    "id": "pick7",
+    "src": "photos/me/pick7.webp",
+    "width": 1440,
+    "height": 960,
+    "aspectRatio": 1.5
+  },
+  "pick8": {
+    "id": "pick8",
+    "src": "photos/me/pick8.webp",
+    "width": 960,
+    "height": 1280,
+    "aspectRatio": 0.75
   }
 };

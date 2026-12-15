@@ -12,7 +12,18 @@ const FULL_DIR = path.join(PUBLIC_PHOTOS_DIR, 'full');
 const ME_OUT_DIR = path.join(PUBLIC_PHOTOS_DIR, 'me');
 const OUTPUT_TS = path.join(ROOT, 'src', 'data', 'photos.generated.ts');
 
-const ME_TARGET_NAMES = ['main-avatar', 'banner', 'pick1', 'pick2', 'pick3', 'pick4'];
+const ME_TARGET_NAMES = [
+  'main-avatar',
+  'banner',
+  'pick1',
+  'pick2',
+  'pick3',
+  'pick4',
+  'pick5',
+  'pick6',
+  'pick7',
+  'pick8',
+];
 
 const SUPPORTED_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 
