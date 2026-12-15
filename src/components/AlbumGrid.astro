@@ -1,5 +1,6 @@
 ---
 import { CONCEPTS } from '../data/concepts';
+import { SITE } from '../data/site';
 import type { PhotoItem } from '../data/photos.generated';
 import { withBase } from '../utils/paths';
 
@@ -29,10 +30,8 @@ const albums = CONCEPTS.map((concept) => {
   <div class="container">
     <div class="albums-header" data-reveal>
       <div class="albums-title-wrap">
-        <h2 class="albums-heading">Concept Archive</h2>
-        <p class="albums-desc">
-          Mỗi bộ ảnh được trình bày như một ấn bản riêng — di chuột qua từng bìa để xem nhanh các khung hình bên trong, hoặc nhấn để mở trọn bộ album.
-        </p>
+        <h2 class="albums-heading">{SITE.archive.headingEn}</h2>
+        <p class="albums-desc">{SITE.archive.lead}</p>
       </div>
     </div>
 

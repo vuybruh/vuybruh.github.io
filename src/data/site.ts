@@ -7,55 +7,58 @@ export const SITE = {
   location: 'Saigon, Vietnam',
   pageTitle: 'Vuyfoto — Nguyễn Hồng Thúy Vy | Photography Portfolio',
   pageDescription:
-    'Portfolio nhiếp ảnh concept tự nhiên của Nguyễn Hồng Thúy Vy (Vuyfoto) tại Sài Gòn — ánh nắng, tán cây, không gian ấm cúng và những khoảnh khắc không cần diễn.',
+    'Candid concept photography portfolio by Nguyễn Hồng Thúy Vy (Vuyfoto) in Saigon — sunlit canopies, warm timber rooms, and unhurried portraits made for camera-shy subjects.',
 
   hero: {
-    leadVi:
-      'Ghi lại những buổi chiều đầy nắng, sắc xanh tán lá và sự tự nhiên dịu dàng — dành cho cả những bạn ngại ống kính.',
+    lead: 'Capturing sunlit afternoons, shaded green canopies, and quiet, unforced moments — made especially for anyone who feels camera-shy.',
     primaryCta: 'Featured Frames',
     secondaryCta: 'Concept Archive',
   },
 
   featured: {
     headingEn: 'Selected Frames',
-    leadVi:
-      'Một lát cắt nhỏ qua những buổi chiều nhiều nắng, khoảng sân rợp bóng cây và vài ánh flash chập tối — để bạn cảm thử xem nhịp sáng và sắc màu nơi đây có chạm đúng điều mình đang tìm không.',
+    lead: 'A quiet glimpse across sun-drenched fields, warm timber light, and late-dusk flash — take a moment to see if this mood and color world feels like yours.',
+  },
+
+  archive: {
+    headingEn: 'Concept Archive',
+    lead: 'Each series is gathered as its own small edition — browse the covers and step inside any album to experience the full story.',
   },
 
   philosophy: {
     headingEn: 'Let it happen',
-    headingVi: 'Không cần diễn, cứ để khoảnh khắc tự nhiên đến.',
+    headingSub: 'No stiff posing — just space for the real moment to unfold.',
     body: [
-      'Mình thích chụp lúc nắng xuyên qua tán lá, ánh chiều nghiêng trong căn phòng ấm hay một khoảnh khắc chạng vạng lặng gió ở Sài Gòn.',
-      'Nhiều bộ ảnh ở đây được chụp cho những bạn từng bảo mình "ngại nhìn máy ảnh" hoặc "không biết tạo dáng" — chỉ cần bước vào đúng không gian, nghe một bài nhạc nhẹ và để mọi thứ diễn ra tự nhiên nhất.',
+      'I love photographing sunlight slipping through leaves, late-afternoon warmth across a quiet room, and still twilight corners around Saigon.',
+      'Many of these sets were photographed with people who told me they feel awkward in front of a lens or never know how to pose — step into the right light, let a gentle song play, and simply be yourself.',
     ],
   },
 
   about: {
     headingEn: 'Notes & Booking',
-    headingVi: 'Ghi chú nhỏ khi chụp cùng Vuyfoto',
+    headingSub: 'A few gentle notes before we shoot',
     intro:
-      'Mình là Thúy Vy (Vuyfoto), chụp ảnh concept cá nhân, couple tự nhiên và kỷ yếu nhóm bạn tại Sài Gòn. Phong cách nhẹ nhàng, gần gũi và chi phí thân thiện cho học sinh – sinh viên.',
+      "I'm Thúy Vy (Vuyfoto), photographing solo concepts, natural couples, and graduation groups in Saigon — unhurried, approachable, and kept at student-friendly rates.",
     notes: [
       {
         label: "Who It's For",
         detail:
-          'Nhận chụp concept cá nhân (chỉ nhận chụp nữ), couple tự nhiên và kỷ yếu nhóm bạn với vibe năng động hoặc nhẹ nhàng, chill chill.',
+          'Available for solo portrait concepts (female clients only), natural couples, and graduation group shoots — whether playful and lively or calm and laid-back.',
       },
       {
         label: 'Locations',
         detail:
-          'Mình đã có sẵn danh sách các góc chụp ở Sài Gòn (công viên, đồng cỏ, không gian nắng ấm) kèm vài phụ kiện nhỏ tùy concept — hoặc chụp theo địa điểm bạn muốn.',
+          'I keep a curated list of quiet Saigon spots (parks, tall-grass meadows, sunlit rooms) along with a few small props depending on the concept — or we can shoot wherever you have in mind.',
       },
       {
         label: 'Preparation',
         detail:
-          'Mình chỉ nhận chụp và chỉnh màu ảnh trên Sony α7C II, không nhận make-up hay cho thuê trang phục — bạn tự chuẩn bị đồ và layout mình thích nhất nha.',
+          'I focus purely on shooting and color-grading on my Sony α7C II, without makeup or wardrobe rental — bring the outfits and styling that feel most like you.',
       },
       {
         label: 'Booking',
         detail:
-          'Giá cả thân thiện học sinh – sinh viên (HSSV). Bạn thích tone màu hay concept nào trên trang, cứ nhắn tin trực tiếp cho mình qua Instagram hoặc Threads để trao đổi thêm.',
+          'Kept at student-friendly rates. If a mood or concept here speaks to you, send a direct message on Instagram or Threads to talk ideas and dates.',
       },
     ],
   },
@@ -65,13 +68,13 @@ export const SITE = {
       name: 'Instagram',
       handle: '@vuy_bruh',
       url: 'https://www.instagram.com/vuy_bruh/',
-      cta: 'Nhắn tin Instagram',
+      cta: 'Message on Instagram',
     },
     {
       name: 'Threads',
       handle: '@vuy_bruh',
       url: 'https://www.threads.com/@vuy_bruh',
-      cta: 'Nhắn tin Threads',
+      cta: 'Message on Threads',
     },
   ],
 } as const;

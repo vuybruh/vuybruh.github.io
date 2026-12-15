@@ -16,12 +16,12 @@ const rightTop = photosById.get(PHILOSOPHY_FRAMES.rightTop);
 const rightBottom = photosById.get(PHILOSOPHY_FRAMES.rightBottom);
 ---
 
-<section class="story-band" data-story-band aria-label="Tinh thần nhiếp ảnh của Vuyfoto">
+<section class="story-band" data-story-band aria-label="Vuyfoto photography philosophy">
   <div class="container story-grid">
     <div class="story-copy" data-reveal>
       <h2 class="story-heading">
         <span class="story-en">{SITE.philosophy.headingEn}</span>
-        <span class="story-vi">{SITE.philosophy.headingVi}</span>
+        <span class="story-vi">{SITE.philosophy.headingSub}</span>
       </h2>
 
       <div class="story-paragraphs">
@@ -37,7 +37,7 @@ const rightBottom = photosById.get(PHILOSOPHY_FRAMES.rightBottom);
       </div>
     </div>
 
-    <div class="story-columns" aria-label="Bốn khung hình tự nhiên chuyển động ngược chiều">
+    <div class="story-columns" aria-label="Four candid photographs moving in opposing parallax">
       <div class="story-col" data-story-col="left">
         {leftTop && (
           <button
@@ -46,13 +46,13 @@ const rightBottom = photosById.get(PHILOSOPHY_FRAMES.rightBottom);
             data-open-photo
             data-photo-id={leftTop.id}
             data-photo-group="all"
-            aria-label="Xem ảnh lớn: Chân dung đồng cỏ với tai nghe"
+            aria-label="View full photo: Sunlit meadow portrait with headphones"
           >
             <img
               src={withBase(leftTop.thumbSrc)}
               width={leftTop.thumbWidth}
               height={leftTop.thumbHeight}
-              alt="Chân dung tự nhiên giữa đồng cỏ nắng xanh — Vuyfoto"
+              alt="Candid portrait in tall sunlit meadow grass — Vuyfoto"
               loading="eager"
               decoding="sync"
               data-fade-img
@@ -66,13 +66,13 @@ const rightBottom = photosById.get(PHILOSOPHY_FRAMES.rightBottom);
             data-open-photo
             data-photo-id={leftBottom.id}
             data-photo-group="all"
-            aria-label="Xem ảnh lớn: Nụ cười giữa tán lá rừng"
+            aria-label="View full photo: Smile beneath woodland canopy"
           >
             <img
               src={withBase(leftBottom.thumbSrc)}
               width={leftBottom.thumbWidth}
               height={leftBottom.thumbHeight}
-              alt="Khoảnh khắc tự nhiên giữa tán cây xanh — Vuyfoto"
+              alt="Natural candid portrait beneath green woodland leaves — Vuyfoto"
               loading="eager"
               decoding="sync"
               data-fade-img
@@ -89,13 +89,13 @@ const rightBottom = photosById.get(PHILOSOPHY_FRAMES.rightBottom);
             data-open-photo
             data-photo-id={rightTop.id}
             data-photo-group="all"
-            aria-label="Xem ảnh lớn: Ánh nắng ấm trong căn phòng gỗ"
+            aria-label="View full photo: Warm afternoon window sunlight"
           >
             <img
               src={withBase(rightTop.thumbSrc)}
               width={rightTop.thumbWidth}
               height={rightTop.thumbHeight}
-              alt="Ánh nắng chiều ấm áp qua khung cửa — Vuyfoto"
+              alt="Warm afternoon sunlight streaming into an intimate room — Vuyfoto"
               loading="eager"
               decoding="sync"
               data-fade-img
@@ -109,13 +109,13 @@ const rightBottom = photosById.get(PHILOSOPHY_FRAMES.rightBottom);
             data-open-photo
             data-photo-id={rightBottom.id}
             data-photo-group="all"
-            aria-label="Xem ảnh lớn: Lan can cầu ven sông tông nâu ấm"
+            aria-label="View full photo: Calm riverside bridge in warm brown tones"
           >
             <img
               src={withBase(rightBottom.thumbSrc)}
               width={rightBottom.thumbWidth}
               height={rightBottom.thumbHeight}
-              alt="Khung hình nhẹ nhàng bên lan can cầu ven sông — Vuyfoto"
+              alt="Quiet portrait by a riverside bridge railing — Vuyfoto"
               loading="eager"
               decoding="sync"
               data-fade-img
