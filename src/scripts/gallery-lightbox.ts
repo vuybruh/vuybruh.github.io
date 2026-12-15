@@ -199,9 +199,17 @@ function initGalleryAndLightbox() {
 
     if (group === 'featured') {
       const featuredTriggers = Array.from(document.querySelectorAll<HTMLElement>('[data-photo-group="featured"]'));
-      const seq = featuredTriggers
-        .map((el) => byId.get(el.dataset.photoId || ''))
-        .filter((p): p is LightboxPhoto => Boolean(p));
+      const seen = new Set<string>();
+      const seq: LightboxPhoto[] = [];
+      for (const el of featuredTriggers) {
+        const pid = el.dataset.photoId || '';
+        if (!pid || seen.has(pid)) continue;
+        const found = byId.get(pid);
+        if (found) {
+          seen.add(pid);
+          seq.push(found);
+        }
+      }
       currentSequence = seq.length > 0 ? seq : catalog;
     } else if (group === 'archive' && activeConcept !== 'all') {
       currentSequence = catalog.filter((p) => {

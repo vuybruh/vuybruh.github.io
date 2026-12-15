@@ -16,6 +16,12 @@ export const SITE = {
     secondaryCta: 'Concept Archive',
   },
 
+  featured: {
+    headingEn: 'Selected Frames',
+    leadVi:
+      'Một lát cắt nhỏ qua những buổi chiều nhiều nắng, khoảng sân rợp bóng cây và vài ánh flash chập tối — để bạn cảm thử xem nhịp sáng và sắc màu nơi đây có chạm đúng điều mình đang tìm không.',
+  },
+
   philosophy: {
     headingEn: 'Let it happen',
     headingVi: 'Không cần diễn, cứ để khoảnh khắc tự nhiên đến.',

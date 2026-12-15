@@ -1,5 +1,6 @@
 ---
 import { CONCEPTS, FEATURED_REEL } from '../data/concepts';
+import { SITE } from '../data/site';
 import type { PhotoItem } from '../data/photos.generated';
 import { withBase } from '../utils/paths';
 
@@ -23,15 +24,15 @@ const reelItems = FEATURED_REEL.map((entry) => {
 
 const rowOne = reelItems.slice(0, 6);
 const rowTwo = reelItems.slice(6, 12);
+// Three copies enable seamless infinite wrapping across all viewport widths (up to 4K)
+const LOOP_COPIES = [0, 1, 2];
 ---
 
-<section id="featured" class="reel-section" data-reel-section aria-label="Selected Frames">
+<section id="featured" class="reel-section" data-reel-section aria-label={SITE.featured.headingEn}>
   <div class="container reel-header">
     <div class="reel-title-group">
-      <h2 class="reel-heading">Selected Frames</h2>
-      <p class="reel-sub">
-        Hai dải ảnh lướt ngược chiều theo vị trí thanh cuộn — chọn lọc từ nắng tán cây, phòng gỗ ấm đến ánh flash chạng vạng. Nhấn vào bất kỳ khung hình nào để xem kích thước lớn.
-      </p>
+      <h2 class="reel-heading">{SITE.featured.headingEn}</h2>
+      <p class="reel-sub">{SITE.featured.leadVi}</p>
     </div>
 
     <div class="reel-telemetry" aria-hidden="true">
@@ -42,66 +43,78 @@ const rowTwo = reelItems.slice(6, 12);
   </div>
 
   <div class="reel-ribbons">
-    <div class="reel-row-wrap">
-      <div class="reel-row" data-reel-row="left">
-        {rowOne.map((item) => (
-          <article class={`reel-card is-${item.photo.orientation}`} data-reel-card>
-            <button
-              type="button"
-              class="reel-frame img-skeleton-dark"
-              data-open-photo
-              data-photo-id={item.photo.id}
-              data-photo-group="featured"
-              aria-label={`View full photo: ${item.titleEn} (${item.conceptEn})`}
-            >
-              <img
-                src={withBase(item.photo.thumbSrc)}
-                width={item.photo.thumbWidth}
-                height={item.photo.thumbHeight}
-                alt={`${item.titleEn} — ${item.conceptEn}`}
-                loading="eager"
-                decoding="sync"
-                data-fade-img
-              />
-            </button>
+    <div class="reel-row-wrap" data-reel-viewport="left">
+      <div class="reel-row" data-reel-row="left" data-reel-dir="-1">
+        {LOOP_COPIES.map((copyIdx) => (
+          <div class="reel-set" data-reel-set={copyIdx} aria-hidden={copyIdx > 0 ? 'true' : undefined}>
+            {rowOne.map((item) => (
+              <article class={`reel-card is-${item.photo.orientation}`}>
+                <button
+                  type="button"
+                  class="reel-frame img-skeleton-dark"
+                  data-open-photo
+                  data-photo-id={item.photo.id}
+                  data-photo-group="featured"
+                  tabindex={copyIdx > 0 ? -1 : undefined}
+                  aria-label={`View full photo: ${item.titleEn} (${item.conceptEn})`}
+                >
+                  <img
+                    src={withBase(item.photo.thumbSrc)}
+                    width={item.photo.thumbWidth}
+                    height={item.photo.thumbHeight}
+                    alt={copyIdx === 0 ? `${item.titleEn} — ${item.conceptEn}` : ''}
+                    loading="eager"
+                    decoding="sync"
+                    draggable="false"
+                    data-fade-img
+                  />
+                </button>
 
-            <div class="reel-meta">
-              <h3 class="reel-card-title">{item.titleEn}</h3>
-              <span class="reel-card-concept">{item.conceptEn}</span>
-            </div>
-          </article>
+                <div class="reel-meta">
+                  <h3 class="reel-card-title">{item.titleEn}</h3>
+                  <span class="reel-card-concept">{item.conceptEn}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         ))}
       </div>
     </div>
 
-    <div class="reel-row-wrap">
-      <div class="reel-row reel-row-reverse" data-reel-row="right">
-        {rowTwo.map((item) => (
-          <article class={`reel-card is-${item.photo.orientation}`} data-reel-card>
-            <button
-              type="button"
-              class="reel-frame img-skeleton-dark"
-              data-open-photo
-              data-photo-id={item.photo.id}
-              data-photo-group="featured"
-              aria-label={`View full photo: ${item.titleEn} (${item.conceptEn})`}
-            >
-              <img
-                src={withBase(item.photo.thumbSrc)}
-                width={item.photo.thumbWidth}
-                height={item.photo.thumbHeight}
-                alt={`${item.titleEn} — ${item.conceptEn}`}
-                loading="eager"
-                decoding="sync"
-                data-fade-img
-              />
-            </button>
+    <div class="reel-row-wrap" data-reel-viewport="right">
+      <div class="reel-row" data-reel-row="right" data-reel-dir="1">
+        {LOOP_COPIES.map((copyIdx) => (
+          <div class="reel-set" data-reel-set={copyIdx} aria-hidden={copyIdx > 0 ? 'true' : undefined}>
+            {rowTwo.map((item) => (
+              <article class={`reel-card is-${item.photo.orientation}`}>
+                <button
+                  type="button"
+                  class="reel-frame img-skeleton-dark"
+                  data-open-photo
+                  data-photo-id={item.photo.id}
+                  data-photo-group="featured"
+                  tabindex={copyIdx > 0 ? -1 : undefined}
+                  aria-label={`View full photo: ${item.titleEn} (${item.conceptEn})`}
+                >
+                  <img
+                    src={withBase(item.photo.thumbSrc)}
+                    width={item.photo.thumbWidth}
+                    height={item.photo.thumbHeight}
+                    alt={copyIdx === 0 ? `${item.titleEn} — ${item.conceptEn}` : ''}
+                    loading="eager"
+                    decoding="sync"
+                    draggable="false"
+                    data-fade-img
+                  />
+                </button>
 
-            <div class="reel-meta">
-              <h3 class="reel-card-title">{item.titleEn}</h3>
-              <span class="reel-card-concept">{item.conceptEn}</span>
-            </div>
-          </article>
+                <div class="reel-meta">
+                  <h3 class="reel-card-title">{item.titleEn}</h3>
+                  <span class="reel-card-concept">{item.conceptEn}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         ))}
       </div>
     </div>
@@ -138,7 +151,8 @@ const rowTwo = reelItems.slice(6, 12);
     font-size: var(--text-sm);
     color: var(--color-linen-soft);
     font-weight: 300;
-    max-width: 58ch;
+    max-width: 60ch;
+    line-height: 1.72;
   }
 
   .reel-telemetry {
@@ -173,22 +187,34 @@ const rowTwo = reelItems.slice(6, 12);
 
   .reel-row-wrap {
     width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
-  .reel-row-wrap::-webkit-scrollbar {
-    display: none;
+  .reel-row-wrap.is-dragging {
+    cursor: grabbing;
+  }
+
+  .reel-row-wrap.is-dragging .reel-frame {
+    cursor: grabbing;
   }
 
   .reel-row {
     display: flex;
     align-items: flex-end;
-    gap: clamp(1.1rem, 2.2vw, 2rem);
-    padding-inline: var(--gutter);
     width: max-content;
     will-change: transform;
+  }
+
+  .reel-set {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.1rem, 2.2vw, 2rem);
+    padding-right: clamp(1.1rem, 2.2vw, 2rem);
+    flex-shrink: 0;
   }
 
   .reel-card {
@@ -219,7 +245,7 @@ const rowTwo = reelItems.slice(6, 12);
     overflow: hidden;
     background-color: var(--color-forest-deep);
     box-shadow: var(--shadow-plate-dark);
-    cursor: zoom-in;
+    cursor: grab;
     transition: border-color var(--dur-fast) var(--ease-calm);
   }
 
@@ -231,6 +257,7 @@ const rowTwo = reelItems.slice(6, 12);
     width: 100%;
     height: auto;
     object-fit: cover;
+    pointer-events: none;
     transition: transform var(--dur-slow) var(--ease-expo-out);
   }
 
@@ -278,22 +305,13 @@ const rowTwo = reelItems.slice(6, 12);
       gap: var(--space-3);
     }
 
-    .reel-row-wrap {
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .reel-card {
-      scroll-snap-align: start;
-    }
-
     .reel-card.is-landscape,
     .reel-card.is-cinema {
-      width: 78vw;
+      width: 74vw;
     }
 
     .reel-card.is-portrait {
-      width: 58vw;
+      width: 54vw;
     }
   }
 </style>
