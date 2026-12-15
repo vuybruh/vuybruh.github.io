@@ -49,7 +49,7 @@ Unlike formal commercial photography studios with stiff posing packages, Vuyfoto
 - **Language:** Bilingual Vietnamese & English (English artistic titles/labels paired with natural Vietnamese copy).
 - **Technical constraints:**
   - Raw originals in `photo/` (~500 MB across 73 Sony α7C II JPEGs) stay local (`.gitignore`) while responsive WebP derivatives (thumbnails + full-view) are committed/built for fast GitHub Pages delivery.
-  - Deployed to GitHub repository `hayamij/vuybruh.github.io` (GitHub Pages URL `https://hayamij.github.io/vuybruh.github.io/`), configurable via `astro.config.mjs`.
+  - Deployed to GitHub repository `vuybruh/vuybruh.github.io` (GitHub Pages URL `https://vuybruh.github.io/`), configurable via `astro.config.mjs`.
 - **Undecided / not fabricated:** No phone number, email address, fixed price table, or client testimonials were provided and must not be invented.
 
 ## Brand Commitments
