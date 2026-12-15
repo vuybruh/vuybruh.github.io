@@ -46,9 +46,9 @@ typography:
     lineHeight: 1.4
   script:
     fontFamily: "'Housttely Signature', 'Spectral', Georgia, cursive"
-    fontSize: "clamp(3.4rem, 5.8vw, 5.25rem)"
+    fontSize: "clamp(6.6rem, 11.4vw, 10.4rem)"
     fontWeight: 400
-    lineHeight: 0.92
+    lineHeight: 0.86
 rounded:
   xs: "3px"
   sm: "6px"

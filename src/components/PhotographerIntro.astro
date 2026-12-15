@@ -56,11 +56,11 @@ const picks = [
 ].filter((item): item is { photo: MePhotoItem; alt: string; position: string } => Boolean(item.photo));
 ---
 
-<section id="about" class="intro-section" aria-label="About Nguyễn Hồng Thúy Vy">
-  {/* Full-bleed atmospheric banner stretching edge-to-edge behind heading & avatar */}
+<section id="about" class="intro-section" data-light-section aria-label="About Nguyễn Hồng Thúy Vy">
+  {/* Full-bleed atmospheric banner softly blended into warm sunlit linen */}
   <div class="intro-banner-stage">
     {banner && (
-      <div class="banner-backdrop img-skeleton-dark" aria-hidden="true">
+      <div class="banner-backdrop img-skeleton-light" aria-hidden="true">
         <img
           src={withBase(banner.src)}
           width={banner.width}
@@ -75,7 +75,7 @@ const picks = [
     )}
 
     <div class="container banner-foreground">
-      {/* Top Title overlaid over the blended banner */}
+      {/* Top Title overlaid over the softly blended light banner */}
       <div class="intro-top-header" data-reveal>
         <h2 class="intro-heading">
           <span class="intro-greeting">{SITE.intro.greetingPrefix}</span>
@@ -90,7 +90,7 @@ const picks = [
       {/* Avatar overlapping in front of the full-width banner */}
       <div class="banner-avatar-row">
         {avatar && (
-          <figure class="intro-avatar-card img-skeleton-dark">
+          <figure class="intro-avatar-card img-skeleton-light">
             <img
               src={withBase(avatar.src)}
               width={avatar.width}
@@ -110,7 +110,7 @@ const picks = [
     </div>
   </div>
 
-  {/* Lower Editorial Row: Expanded Bio + 8-Photo Draggable Carousel with One Giant Bleeding Word */}
+  {/* Lower Editorial Row: Justified Bio + 8-Photo Draggable Carousel with Oversized Signature Word */}
   <div class="container intro-body-grid">
     <div class="intro-copy" data-reveal>
       <div class="intro-paragraphs">
@@ -137,7 +137,7 @@ const picks = [
             <div class="carousel-track" data-carousel-track>
               {picks.map((item, idx) => (
                 <div class="carousel-slide" data-carousel-slide={idx}>
-                  <div class="slide-frame img-skeleton-dark">
+                  <div class="slide-frame img-skeleton-light">
                     <img
                       src={withBase(item.photo.src)}
                       width={item.photo.width}
@@ -176,12 +176,12 @@ const picks = [
 <style>
   .intro-section {
     position: relative;
-    background: linear-gradient(180deg, #231b15 0%, #19241c 56%, #231b15 100%);
-    color: var(--color-linen-bright);
+    background: linear-gradient(180deg, var(--color-paper-warm) 0%, var(--color-paper-tinted) 100%);
+    color: var(--color-ink-espresso);
     padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
   }
 
-  /* Full-Bleed Blended Banner Stage */
+  /* Full-Bleed Soft-Blended Banner Stage on Light Ground */
   .intro-banner-stage {
     position: relative;
     width: 100%;
@@ -204,19 +204,25 @@ const picks = [
     object-position: 50% 48%;
   }
 
+  /* Soft sunlit-linen atmospheric veil melting top & bottom edges seamlessly */
   .banner-fade-mask {
     position: absolute;
     inset: 0;
     background:
       linear-gradient(
         180deg,
-        #231b15 0%,
-        rgba(35, 27, 21, 0.82) 15%,
-        rgba(24, 33, 26, 0.34) 44%,
-        rgba(25, 36, 28, 0.62) 76%,
-        #19241c 100%
+        #f4ede2 0%,
+        rgba(244, 237, 226, 0.86) 18%,
+        rgba(244, 237, 226, 0.36) 46%,
+        rgba(244, 237, 226, 0.68) 78%,
+        #f4ede2 100%
       ),
-      linear-gradient(90deg, rgba(20, 30, 23, 0.62) 0%, rgba(20, 30, 23, 0.14) 55%, rgba(20, 30, 23, 0.48) 100%);
+      linear-gradient(
+        90deg,
+        rgba(244, 237, 226, 0.72) 0%,
+        rgba(244, 237, 226, 0.16) 54%,
+        rgba(244, 237, 226, 0.48) 100%
+      );
   }
 
   .banner-foreground {
@@ -244,14 +250,13 @@ const picks = [
     gap: 0.12em;
     line-height: 1.02;
     letter-spacing: -0.02em;
-    text-shadow: 0 4px 24px rgba(10, 15, 11, 0.55);
   }
 
   .intro-greeting {
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 2vw, 1.75rem);
-    font-weight: 300;
-    color: var(--color-amber-sun);
+    font-weight: 400;
+    color: var(--color-wood-cedar);
   }
 
   .intro-name {
@@ -259,32 +264,24 @@ const picks = [
     font-style: italic;
     font-weight: 300;
     font-size: clamp(2.2rem, 4.3vw, 3.85rem);
-    color: var(--color-linen-bright);
+    color: var(--color-ink-espresso);
+    text-shadow: 0 2px 18px rgba(244, 237, 226, 0.78);
   }
 
   .banner-side-type {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.2rem;
     text-align: right;
     padding-bottom: 0.35rem;
-    text-shadow: 0 2px 14px rgba(10, 15, 11, 0.65);
   }
 
   .side-type-main {
     font-family: var(--font-display);
     font-style: italic;
-    font-size: 1.1rem;
-    color: var(--color-linen-bright);
-  }
-
-  .side-type-sub {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-sage-mist);
+    font-size: 1.15rem;
+    color: var(--color-pine-action);
+    text-shadow: 0 1px 12px rgba(244, 237, 226, 0.85);
   }
 
   /* Avatar sitting cleanly in front of the full-bleed banner */
@@ -300,9 +297,9 @@ const picks = [
     aspect-ratio: 1 / 1;
     border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 1px solid rgba(244, 237, 226, 0.28);
-    box-shadow: 0 24px 56px rgba(9, 14, 10, 0.62), 0 4px 14px rgba(9, 14, 10, 0.35);
-    background-color: var(--color-wood-walnut);
+    border: 2px solid rgba(244, 237, 226, 0.9);
+    box-shadow: 0 18px 42px rgba(35, 25, 19, 0.2), 0 4px 12px rgba(35, 25, 19, 0.12);
+    background-color: var(--color-paper-frame);
   }
 
   .intro-avatar-card img {
@@ -320,16 +317,16 @@ const picks = [
     justify-content: space-between;
     align-items: baseline;
     padding: 1.5rem 0.75rem 0.55rem;
-    background: linear-gradient(180deg, transparent 0%, rgba(15, 22, 17, 0.86) 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(20, 30, 23, 0.84) 100%);
     font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.08em;
-    color: var(--color-linen-soft);
+    color: var(--color-linen-bright);
   }
 
-  /* Lower Content Row: Expanded Bio + 8-Slide Carousel */
+  /* Lower Content Row: Justified Bio + 8-Slide Carousel */
   .intro-body-grid {
-    margin-top: clamp(2.5rem, 4.8vw, 4rem);
+    margin-top: clamp(3rem, 5.8vw, 4.75rem);
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: center;
@@ -347,9 +344,9 @@ const picks = [
     flex-direction: column;
     gap: var(--space-4);
     font-size: clamp(0.98rem, 1.15vw, 1.06rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.78;
-    color: var(--color-linen-soft);
+    color: var(--color-ink-espresso);
     max-width: 52ch;
     text-align: justify;
     text-justify: inter-word;
@@ -359,7 +356,7 @@ const picks = [
   .intro-footer-line {
     margin-top: var(--space-5);
     padding-top: var(--space-4);
-    border-top: 1px solid var(--border-dark);
+    border-top: 1px solid var(--border-light);
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
@@ -367,14 +364,14 @@ const picks = [
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
-    color: var(--color-sage-mist);
+    color: var(--color-ink-moss);
   }
 
   .intro-dot-sep {
-    color: var(--color-amber-sun);
+    color: var(--color-wood-cedar);
   }
 
-  /* 8-Photo Carousel with One Giant Shared Bleeding Typography Word */
+  /* 8-Photo Carousel with Double-Scale Oversized Signature Word at Top-Left */
   .intro-carousel {
     display: flex;
     flex-direction: column;
@@ -385,24 +382,24 @@ const picks = [
   .carousel-stage-wrap {
     position: relative;
     overflow: visible;
-    padding-top: 0.45rem;
+    padding-top: 1rem;
   }
 
   .carousel-bleed-word {
     position: absolute;
-    top: clamp(-1.75rem, -2.5vw, -1.05rem);
-    left: clamp(-1.25rem, -1.8vw, -0.5rem);
+    top: clamp(-4.8rem, -6.4vw, -3.2rem);
+    left: clamp(-2.4rem, -3.2vw, -0.9rem);
     z-index: 6;
     font-family: var(--font-script);
     font-style: normal;
     font-weight: 400;
-    font-size: clamp(3.4rem, 5.8vw, 5.25rem);
-    line-height: 0.92;
-    letter-spacing: 0.01em;
-    color: var(--color-linen-bright);
+    font-size: clamp(6.6rem, 11.4vw, 10.4rem);
+    line-height: 0.86;
+    letter-spacing: 0.005em;
+    color: var(--color-ink-espresso);
     text-shadow:
-      0 12px 30px rgba(9, 14, 10, 0.72),
-      0 2px 8px rgba(9, 14, 10, 0.55);
+      0 2px 18px rgba(244, 237, 226, 0.88),
+      0 0 6px rgba(244, 237, 226, 0.72);
     pointer-events: none;
     user-select: none;
     white-space: nowrap;
@@ -413,24 +410,13 @@ const picks = [
     width: 100%;
     overflow: hidden;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(244, 237, 226, 0.16);
-    box-shadow: var(--shadow-plate-dark);
-    background-color: var(--color-forest-deep);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-plate-light);
+    background-color: var(--color-paper-frame);
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
-  }
-
-  .carousel-viewport::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 36%;
-    z-index: 3;
-    background: linear-gradient(180deg, rgba(14, 21, 16, 0.46) 0%, transparent 100%);
-    pointer-events: none;
   }
 
   .carousel-viewport.is-dragging {
@@ -468,7 +454,7 @@ const picks = [
     display: block;
   }
 
-  /* 8 Dots Indicator Below */
+  /* 8 Dots Indicator Below (Warm Cedar / Deep Pine on Light Linen) */
   .carousel-dots {
     display: flex;
     align-items: center;
@@ -481,8 +467,8 @@ const picks = [
     height: 8px;
     padding: 0;
     border-radius: var(--radius-pill);
-    border: 1px solid rgba(244, 237, 226, 0.34);
-    background-color: rgba(244, 237, 226, 0.2);
+    border: 1px solid rgba(69, 49, 35, 0.34);
+    background-color: rgba(69, 49, 35, 0.16);
     cursor: pointer;
     transition:
       width 280ms var(--ease-expo-out),
@@ -491,14 +477,14 @@ const picks = [
   }
 
   .carousel-dot:hover {
-    background-color: rgba(207, 154, 90, 0.65);
-    border-color: var(--color-amber-sun);
+    background-color: rgba(41, 68, 50, 0.55);
+    border-color: var(--color-pine-action);
   }
 
   .carousel-dot.is-active {
     width: 26px;
-    background-color: var(--color-amber-sun);
-    border-color: var(--color-amber-sun);
+    background-color: var(--color-pine-action);
+    border-color: var(--color-pine-action);
   }
 
   @media (max-width: 860px) {
@@ -513,13 +499,13 @@ const picks = [
 
     .intro-body-grid {
       grid-template-columns: 1fr;
-      gap: var(--space-7);
+      gap: 5.25rem;
     }
 
     .carousel-bleed-word {
-      top: -1.35rem;
-      left: -0.35rem;
-      font-size: clamp(3rem, 10.5vw, 4.1rem);
+      top: -3.2rem;
+      left: -0.45rem;
+      font-size: clamp(5.4rem, 19vw, 7.6rem);
     }
   }
 

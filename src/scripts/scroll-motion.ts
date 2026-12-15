@@ -22,19 +22,20 @@ function clamp(v: number, min: number, max: number): number {
 
 function initHeaderScrollState() {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const lightSection = document.querySelector<HTMLElement>('#archive');
   if (!header) return;
+
+  const lightSections = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-light-section], #archive, #notes'),
+  );
 
   const update = () => {
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 36);
-    if (lightSection) {
-      const rect = lightSection.getBoundingClientRect();
-      const footer = document.querySelector<HTMLElement>('footer');
-      const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
-      const inLight = rect.top <= 72 && footerTop > 72;
-      header.classList.toggle('is-on-light', inLight);
-    }
+    const inLight = lightSections.some((sec) => {
+      const rect = sec.getBoundingClientRect();
+      return rect.top <= 68 && rect.bottom > 68;
+    });
+    header.classList.toggle('is-on-light', inLight);
   };
 
   window.addEventListener('scroll', update, { passive: true });
