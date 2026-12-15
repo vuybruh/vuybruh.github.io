@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T09:20:00Z",
+  "generatedAt": "2026-12-15T15:54:00Z",
   "title": "Design System: Vuyfoto Photography Portfolio",
   "extensions": {
     "colorMeta": {
@@ -38,7 +38,8 @@
     "typographyMeta": {
       "display": { "displayName": "Display Serif (Spectral)", "purpose": "Hero title, italic tagline, and section headlines." },
       "body": { "displayName": "Body Sans (Be Vietnam Pro)", "purpose": "Vietnamese editorial prose, notes, and interactive controls." },
-      "label": { "displayName": "EXIF Mono (JetBrains Mono)", "purpose": "Tabular frame counters, dates, and Sony α7C II metadata." }
+      "label": { "displayName": "EXIF Mono (JetBrains Mono)", "purpose": "Tabular frame counters, dates, and Sony α7C II metadata." },
+      "script": { "displayName": "Signature Script (Housttely Signature)", "purpose": "Oversized handwritten accent overlaying the personal 8-photo carousel corner." }
     },
     "shadows": [
       { "name": "plate-dark", "value": "0 24px 56px rgba(9, 14, 10, 0.48), 0 4px 14px rgba(9, 14, 10, 0.28)", "purpose": "Grounds featured plates on dark woodland surfaces." },

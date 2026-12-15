@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Housttely Signature';
+  src: url('/fonts/HousttelySignature.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Palette — Deep Forest Shadow & Smoked Walnut (dark woodland surfaces) */
   --color-forest-deep: #141e17;
@@ -29,7 +37,7 @@
 
   /* Typography */
   --font-display: 'Spectral', Georgia, 'Times New Roman', serif;
-  --font-script: 'WindSong', 'Spectral', Georgia, cursive;
+  --font-script: 'Housttely Signature', 'Spectral', Georgia, cursive;
   --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
