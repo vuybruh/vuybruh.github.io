@@ -16,7 +16,7 @@ export const SITE = {
   },
 
   featured: {
-    headingEn: 'Selected Frames',
+    headingEn: 'Fleeting Hours',
     lead: 'A quiet glimpse across sun-drenched fields, warm timber light, and late-dusk flash — take a moment to see if this mood and color world feels like yours.',
   },
 
