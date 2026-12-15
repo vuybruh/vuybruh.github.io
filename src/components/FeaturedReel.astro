@@ -10,16 +10,14 @@ interface Props {
 const { photosById } = Astro.props;
 const conceptMap = new Map(CONCEPTS.map((c) => [c.slug, c]));
 
-const reelItems = FEATURED_REEL.map((entry, idx) => {
+const reelItems = FEATURED_REEL.map((entry) => {
   const photo = photosById.get(entry.id);
   if (!photo) return null;
   const concept = conceptMap.get(photo.concept);
   return {
     ...entry,
-    indexLabel: String(idx + 1).padStart(2, '0'),
     photo,
     conceptEn: concept?.titleEn ?? '',
-    conceptVi: concept?.titleVi ?? '',
   };
 }).filter((item): item is NonNullable<typeof item> => item !== null);
 
@@ -27,18 +25,17 @@ const rowOne = reelItems.slice(0, 6);
 const rowTwo = reelItems.slice(6, 12);
 ---
 
-<section id="featured" class="reel-section" data-reel-section aria-label="Khung hình nổi bật chuyển động theo thanh cuộn">
+<section id="featured" class="reel-section" data-reel-section aria-label="Selected Frames">
   <div class="container reel-header">
     <div class="reel-title-group">
-      <h2 class="reel-heading">Khung hình nổi bật</h2>
+      <h2 class="reel-heading">Selected Frames</h2>
       <p class="reel-sub">
         Hai dải ảnh lướt ngược chiều theo vị trí thanh cuộn — chọn lọc từ nắng tán cây, phòng gỗ ấm đến ánh flash chạng vạng. Nhấn vào bất kỳ khung hình nào để xem kích thước lớn.
       </p>
     </div>
 
-    <div class="reel-telemetry">
-      <span class="reel-counter tabular" data-reel-counter>12 khung hình tiêu biểu</span>
-      <div class="reel-meter" aria-hidden="true">
+    <div class="reel-telemetry" aria-hidden="true">
+      <div class="reel-meter">
         <div class="reel-meter-fill" data-reel-progress></div>
       </div>
     </div>
@@ -51,31 +48,26 @@ const rowTwo = reelItems.slice(6, 12);
           <article class={`reel-card is-${item.photo.orientation}`} data-reel-card>
             <button
               type="button"
-              class="reel-frame"
+              class="reel-frame img-skeleton-dark"
               data-open-photo
               data-photo-id={item.photo.id}
               data-photo-group="featured"
-              aria-label={`Mở ảnh lớn: ${item.titleVi} (${item.conceptVi})`}
+              aria-label={`View full photo: ${item.titleEn} (${item.conceptEn})`}
             >
               <img
                 src={withBase(item.photo.thumbSrc)}
                 width={item.photo.thumbWidth}
                 height={item.photo.thumbHeight}
-                alt={`${item.titleVi} — ${item.conceptVi}`}
+                alt={`${item.titleEn} — ${item.conceptEn}`}
                 loading="eager"
                 decoding="sync"
+                data-fade-img
               />
             </button>
 
             <div class="reel-meta">
-              <div class="reel-meta-top">
-                <span class="reel-num tabular">{item.indexLabel}</span>
-                <h3 class="reel-card-title">{item.titleEn}</h3>
-              </div>
-              <div class="reel-meta-bottom">
-                <span class="reel-card-vi">{item.titleVi}</span>
-                <span class="reel-card-concept">{item.conceptVi}</span>
-              </div>
+              <h3 class="reel-card-title">{item.titleEn}</h3>
+              <span class="reel-card-concept">{item.conceptEn}</span>
             </div>
           </article>
         ))}
@@ -88,31 +80,26 @@ const rowTwo = reelItems.slice(6, 12);
           <article class={`reel-card is-${item.photo.orientation}`} data-reel-card>
             <button
               type="button"
-              class="reel-frame"
+              class="reel-frame img-skeleton-dark"
               data-open-photo
               data-photo-id={item.photo.id}
               data-photo-group="featured"
-              aria-label={`Mở ảnh lớn: ${item.titleVi} (${item.conceptVi})`}
+              aria-label={`View full photo: ${item.titleEn} (${item.conceptEn})`}
             >
               <img
                 src={withBase(item.photo.thumbSrc)}
                 width={item.photo.thumbWidth}
                 height={item.photo.thumbHeight}
-                alt={`${item.titleVi} — ${item.conceptVi}`}
+                alt={`${item.titleEn} — ${item.conceptEn}`}
                 loading="eager"
                 decoding="sync"
+                data-fade-img
               />
             </button>
 
             <div class="reel-meta">
-              <div class="reel-meta-top">
-                <span class="reel-num tabular">{item.indexLabel}</span>
-                <h3 class="reel-card-title">{item.titleEn}</h3>
-              </div>
-              <div class="reel-meta-bottom">
-                <span class="reel-card-vi">{item.titleVi}</span>
-                <span class="reel-card-concept">{item.conceptVi}</span>
-              </div>
+              <h3 class="reel-card-title">{item.titleEn}</h3>
+              <span class="reel-card-concept">{item.conceptEn}</span>
             </div>
           </article>
         ))}
@@ -157,19 +144,12 @@ const rowTwo = reelItems.slice(6, 12);
   .reel-telemetry {
     display: flex;
     align-items: center;
-    gap: var(--space-4);
     flex-shrink: 0;
-  }
-
-  .reel-counter {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-amber-sun);
-    letter-spacing: 0.04em;
+    padding-bottom: 0.35rem;
   }
 
   .reel-meter {
-    width: 112px;
+    width: 128px;
     height: 2px;
     background: rgba(244, 237, 226, 0.16);
     border-radius: var(--radius-pill);
@@ -215,7 +195,7 @@ const rowTwo = reelItems.slice(6, 12);
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
   .reel-card.is-landscape {
@@ -272,21 +252,10 @@ const rowTwo = reelItems.slice(6, 12);
 
   .reel-meta {
     display: flex;
-    flex-direction: column;
-    gap: 0.18rem;
-    padding-inline: 0.1rem;
-  }
-
-  .reel-meta-top {
-    display: flex;
+    justify-content: space-between;
     align-items: baseline;
-    gap: 0.6rem;
-  }
-
-  .reel-num {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-amber-sun);
+    gap: var(--space-3);
+    padding-inline: 0.1rem;
   }
 
   .reel-card-title {
@@ -297,17 +266,9 @@ const rowTwo = reelItems.slice(6, 12);
     color: var(--color-linen-bright);
   }
 
-  .reel-meta-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-3);
+  .reel-card-concept {
     font-size: var(--text-xs);
     color: var(--color-sage-mist);
-  }
-
-  .reel-card-concept {
-    opacity: 0.85;
   }
 
   @media (max-width: 900px) {

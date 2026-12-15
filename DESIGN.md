@@ -138,7 +138,8 @@ A committed woodland-to-timber spectrum spanning shaded pine greens, roasted wal
 - **Header Height:** Fixed `4.25rem` (`68px`) timber-glass bar that adapts automatically from deep forest to sunlit linen as the visitor crosses into the Concept Archive.
 - **Asymmetric Hero Split:** `0.92fr / 1.28fr` desktop split placing three layered parallax photographic plates immediately in the first viewport; collapses gracefully below `1020px` with photography leading above copy.
 - **Scroll-Driven Featured Corridor:** Dual-row opposing-velocity horizontal cinema ribbon translating vertical scroll progress into counter-directional glide (`Row 1` left, `Row 2` right) on viewports `>= 900px`, with native touch horizontal scroll-snap on mobile.
-- **True-Ratio Archive Grid:** Responsive 3-column CSS Grid on desktop (`2` columns on mobile) with `align-items: start`, preserving every photograph's natural `aspect-ratio` cleanly across all eight concept filters.
+- **True-Ratio Justified Archive:** Gapless flex-row justified gallery (`--row-height: clamp(220px, 23vw, 310px)` desktop, `155px` mobile) where each tile grows proportionally to its natural `aspect-ratio`, packing portrait, landscape, and cinema frames edge-to-edge without vertical holes.
+- **Loading Skeletons:** Warm woodland-dark (`.img-skeleton-dark`) and sunlit-linen (`.img-skeleton-light`) shimmer skeletons hold exact image aspect ratios until thumbnails and full-resolution 2048px Lightbox frames finish loading.
 
 ## Elevation & Depth
 

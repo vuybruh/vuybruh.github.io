@@ -15,7 +15,7 @@ for (const p of photos) {
   countsByConcept.set(p.concept, (countsByConcept.get(p.concept) ?? 0) + 1);
 }
 
-// Curated interleaving for the default "All" view so the first 18 frames sample all 8 concepts harmoniously,
+// Curated interleaving so the initial view samples all concepts harmoniously,
 // while filtering by any concept displays every frame of that shoot in sequence.
 const byConcept = new Map<string, PhotoItem[]>();
 for (const c of CONCEPTS) {
@@ -39,23 +39,22 @@ for (let round = 0; round < maxLen; round++) {
 }
 
 const INITIAL_VISIBLE = 18;
-const remainingCount = Math.max(0, orderedPhotos.length - INITIAL_VISIBLE);
+const hasMore = orderedPhotos.length > INITIAL_VISIBLE;
 
 const defaultDesc =
   'Toàn bộ ảnh chụp concept khách hàng & cá nhân tại Sài Gòn — chọn từng chủ đề bên trên để xem trọn bộ từng buổi chụp.';
 ---
 
-<section id="archive" class="archive-section" aria-label="Bộ sưu tập ảnh theo concept">
+<section id="archive" class="archive-section" aria-label="Concept Archive">
   <div class="container">
     <div class="archive-header" data-reveal>
       <div class="archive-title-wrap">
-        <h2 class="archive-heading">Bộ sưu tập concept</h2>
+        <h2 class="archive-heading">Concept Archive</h2>
         <p class="archive-desc" data-concept-note>{defaultDesc}</p>
       </div>
-      <p class="archive-count tabular" data-concept-count>{orderedPhotos.length} khung hình</p>
     </div>
 
-    <div class="filter-bar" role="group" aria-label="Lọc ảnh theo concept">
+    <div class="filter-bar" role="group" aria-label="Filter archive by concept">
       <button
         type="button"
         class="filter-pill is-active"
@@ -63,59 +62,59 @@ const defaultDesc =
         data-concept-desc={defaultDesc}
         aria-pressed="true"
       >
-        <span>Tất cả</span>
-        <span class="pill-count tabular">{orderedPhotos.length}</span>
+        All
       </button>
 
       {CONCEPTS.map((concept) => {
-        const count = countsByConcept.get(concept.slug) ?? 0;
-        if (count === 0) return null;
+        if ((countsByConcept.get(concept.slug) ?? 0) === 0) return null;
         return (
           <button
             type="button"
             class="filter-pill"
             data-concept-filter={concept.slug}
-            data-concept-desc={`${concept.titleEn} (${concept.dateLabel}) — ${concept.shortNote}`}
+            data-concept-desc={`${concept.titleEn} — ${concept.shortNote}`}
             aria-pressed="false"
           >
-            <span>{concept.titleVi}</span>
-            <span class="pill-count tabular">{count}</span>
+            {concept.titleEn}
           </button>
         );
       })}
     </div>
 
-    <div class="archive-grid" data-archive-grid data-initial-limit={INITIAL_VISIBLE}>
+    <div class="justified-gallery" data-archive-grid data-initial-limit={INITIAL_VISIBLE}>
       {orderedPhotos.map((photo, index) => {
         const concept = conceptMap.get(photo.concept);
         const isDeferred = index >= INITIAL_VISIBLE;
+        const ratio = Number((photo.thumbWidth / photo.thumbHeight).toFixed(4));
         return (
           <figure
-            class="archive-card"
+            class="archive-tile"
             data-archive-item
             data-concept={photo.concept}
             data-photo-id={photo.id}
             data-index={index}
+            style={`--ar: ${ratio};`}
             hidden={isDeferred}
           >
             <button
               type="button"
-              class="archive-trigger"
+              class="archive-trigger img-skeleton-light"
               data-open-photo
               data-photo-id={photo.id}
               data-photo-group="archive"
-              aria-label={`Xem ảnh lớn: ${concept?.titleVi ?? 'Vuyfoto'} (${photo.displayDate})`}
+              aria-label={`View full photo: ${concept?.titleEn ?? 'Vuyfoto'} (${photo.displayDate})`}
             >
               <img
                 src={withBase(photo.thumbSrc)}
                 width={photo.thumbWidth}
                 height={photo.thumbHeight}
-                alt={`${concept?.titleVi ?? 'Vuyfoto'} — ${concept?.titleEn ?? ''}`}
+                alt={`${concept?.titleEn ?? 'Vuyfoto'} — Vuyfoto`}
                 loading={isDeferred ? 'lazy' : 'eager'}
                 decoding={isDeferred ? 'async' : 'sync'}
+                data-fade-img
               />
               <span class="archive-hover-bar" aria-hidden="true">
-                <span class="hover-concept">{concept?.titleVi}</span>
+                <span class="hover-concept">{concept?.titleEn}</span>
                 <span class="hover-date tabular">{photo.displayDate}</span>
               </span>
             </button>
@@ -124,10 +123,10 @@ const defaultDesc =
       })}
     </div>
 
-    {remainingCount > 0 && (
+    {hasMore && (
       <div class="archive-more-wrap" data-archive-more-wrap>
         <button type="button" class="btn-outline-light" data-archive-show-all>
-          <span>Xem thêm {remainingCount} khung hình còn lại</span>
+          <span>Load More Frames</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -168,13 +167,6 @@ const defaultDesc =
     min-height: 1.65em;
   }
 
-  .archive-count {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-ink-bark);
-    white-space: nowrap;
-  }
-
   .filter-bar {
     position: sticky;
     top: var(--header-h);
@@ -194,8 +186,7 @@ const defaultDesc =
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.52rem 1rem;
+    padding: 0.52rem 1.05rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-light);
     background-color: var(--color-paper-tinted);
@@ -221,28 +212,30 @@ const defaultDesc =
     font-weight: 500;
   }
 
-  .pill-count {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    opacity: 0.72;
+  /* Gapless Justified Flex-Row Gallery:
+     Each tile grows proportionally to its exact natural aspect ratio (--ar),
+     packing portrait, landscape, and cinema frames edge-to-edge with zero vertical gaps. */
+  .justified-gallery {
+    --row-height: clamp(220px, 23vw, 310px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(0.65rem, 1.15vw, 1rem);
   }
 
-  .filter-pill.is-active .pill-count {
-    opacity: 0.88;
+  .justified-gallery::after {
+    content: '';
+    flex: 12 1 auto;
   }
 
-  .archive-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 1.8vw, 1.5rem);
-    align-items: start;
-  }
-
-  .archive-card {
+  .archive-tile {
     margin: 0;
+    flex-grow: calc(var(--ar) * 100);
+    flex-shrink: 1;
+    flex-basis: calc(var(--ar) * var(--row-height));
+    min-width: 140px;
   }
 
-  .archive-card[hidden] {
+  .archive-tile[hidden] {
     display: none;
   }
 
@@ -250,11 +243,11 @@ const defaultDesc =
     position: relative;
     display: block;
     width: 100%;
+    aspect-ratio: var(--ar);
     padding: 0;
     border: 1px solid var(--border-light);
     border-radius: var(--radius-xs);
     overflow: hidden;
-    background-color: var(--color-paper-frame);
     box-shadow: var(--shadow-plate-light);
     cursor: zoom-in;
     transition:
@@ -269,9 +262,9 @@ const defaultDesc =
 
   .archive-trigger img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
-    transition: transform var(--dur-slow) var(--ease-expo-out);
   }
 
   .archive-trigger:hover img {
@@ -324,15 +317,13 @@ const defaultDesc =
   }
 
   @media (max-width: 720px) {
-    .archive-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-2);
+    .justified-gallery {
+      --row-height: 118px;
+      gap: 0.5rem;
     }
 
-    .archive-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+    .archive-tile {
+      min-width: 92px;
     }
   }
 </style>

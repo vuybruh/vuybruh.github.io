@@ -256,13 +256,66 @@ html.js-motion [data-reveal='visible'] {
   transform: translateY(-1px);
 }
 
+/* Warm woodland & linen shimmer skeletons while images load */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -180% 0;
+  }
+}
+
+.img-skeleton-dark {
+  background: linear-gradient(
+    110deg,
+    #1c271f 22%,
+    #2d241c 46%,
+    #3b2e23 54%,
+    #1c271f 78%
+  );
+  background-size: 260% 100%;
+  animation: skeleton-shimmer 1.75s var(--ease-calm) infinite;
+}
+
+.img-skeleton-light {
+  background: linear-gradient(
+    110deg,
+    #e5dac8 22%,
+    #f0e8da 48%,
+    #dfd2be 76%
+  );
+  background-size: 260% 100%;
+  animation: skeleton-shimmer 1.75s var(--ease-calm) infinite;
+}
+
+.img-skeleton-dark.is-loaded,
+.img-skeleton-light.is-loaded {
+  animation: none;
+  background-image: none;
+}
+
+[data-fade-img] {
+  transition: opacity var(--dur-med) var(--ease-calm), transform var(--dur-slow) var(--ease-expo-out);
+}
+
+[data-fade-img].is-pending {
+  opacity: 0;
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  .img-skeleton-dark,
+  .img-skeleton-light {
+    animation: none !important;
+  }
+
   [data-reveal],
+  [data-fade-img],
   .btn-primary,
   .btn-ghost-dark,
   .btn-pine,

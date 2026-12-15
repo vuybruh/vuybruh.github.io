@@ -4,16 +4,16 @@ import { SITE } from '../data/site';
 
 <header class="site-header" data-site-header>
   <div class="container header-inner">
-    <a class="brand-mark" href="#top" aria-label="Vuyfoto — Về đầu trang">
+    <a class="brand-mark" href="#top" aria-label="Vuyfoto — Back to top">
       <span class="brand-name">{SITE.brand}</span>
       <span class="brand-sep" aria-hidden="true">/</span>
       <span class="brand-person">{SITE.photographer}</span>
     </a>
 
-    <nav class="site-nav" aria-label="Điều hướng chính">
-      <a href="#featured">Nổi bật</a>
-      <a href="#archive">Bộ sưu tập</a>
-      <a href="#notes">Ghi chú</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#featured">Featured</a>
+      <a href="#archive">Archive</a>
+      <a href="#notes">Notes</a>
       <a
         class="nav-handle"
         href={SITE.socials[0].url}

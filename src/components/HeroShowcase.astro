@@ -6,25 +6,23 @@ import { withBase } from '../utils/paths';
 
 interface Props {
   photosById: Map<string, PhotoItem>;
-  totalPhotos: number;
-  totalConcepts: number;
 }
 
-const { photosById, totalPhotos, totalConcepts } = Astro.props;
+const { photosById } = Astro.props;
 
 const primaryPhoto = photosById.get(HERO_FRAMES.primary.id);
 const upperPhoto = photosById.get(HERO_FRAMES.upperAccent.id);
 const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
 ---
 
-<section id="top" class="hero-stage" data-hero-stage aria-label="Ảnh nổi bật Vuyfoto">
+<section id="top" class="hero-stage" data-hero-stage aria-label="Vuyfoto Featured Showcase">
   <div class="hero-atmosphere" aria-hidden="true"></div>
 
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1 class="hero-title">
         <span class="hero-title-brand">{SITE.brand}</span>
-        <em class="hero-title-tagline">{SITE.tagline}</em>
+        <em class="hero-title-tagline">{SITE.heroSubtitle}</em>
       </h1>
 
       <p class="hero-lead">{SITE.hero.leadVi}</p>
@@ -43,21 +41,17 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
 
       <dl class="hero-meta">
         <div>
-          <dt>Nhiếp ảnh gia</dt>
+          <dt>Photographer</dt>
           <dd>{SITE.photographer}</dd>
         </div>
         <div>
-          <dt>Khu vực &amp; Máy ảnh</dt>
-          <dd>{SITE.location} · {SITE.camera}</dd>
-        </div>
-        <div>
-          <dt>Lưu trữ</dt>
-          <dd class="tabular">{totalPhotos} khung hình · {totalConcepts} concept</dd>
+          <dt>Based in</dt>
+          <dd>{SITE.location}</dd>
         </div>
       </dl>
     </div>
 
-    <div class="hero-plates" aria-label="Ba khung hình mở đầu nổi bật">
+    <div class="hero-plates" aria-label="Featured opening photographs">
       {primaryPhoto && (
         <figure
           class="plate plate-primary"
@@ -66,20 +60,21 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
         >
           <button
             type="button"
-            class="plate-trigger"
+            class="plate-trigger img-skeleton-dark"
             data-open-photo
             data-photo-id={primaryPhoto.id}
             data-photo-group="all"
-            aria-label={`Xem ảnh lớn: ${HERO_FRAMES.primary.titleVi}`}
+            aria-label={`View full photo: ${HERO_FRAMES.primary.titleEn}`}
           >
             <img
               src={withBase(primaryPhoto.fullSrc)}
               width={primaryPhoto.width}
               height={primaryPhoto.height}
-              alt={`${HERO_FRAMES.primary.titleVi} — ${SITE.brand}`}
+              alt={`${HERO_FRAMES.primary.titleEn} — ${SITE.brand}`}
               loading="eager"
               fetchpriority="high"
-              decoding="async"
+              decoding="sync"
+              data-fade-img
             />
           </button>
           <figcaption class="plate-caption">
@@ -97,19 +92,20 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
         >
           <button
             type="button"
-            class="plate-trigger"
+            class="plate-trigger img-skeleton-dark"
             data-open-photo
             data-photo-id={upperPhoto.id}
             data-photo-group="all"
-            aria-label={`Xem ảnh lớn: ${HERO_FRAMES.upperAccent.titleVi}`}
+            aria-label={`View full photo: ${HERO_FRAMES.upperAccent.titleEn}`}
           >
             <img
               src={withBase(upperPhoto.thumbSrc)}
               width={upperPhoto.thumbWidth}
               height={upperPhoto.thumbHeight}
-              alt={`${HERO_FRAMES.upperAccent.titleVi} — ${SITE.brand}`}
+              alt={`${HERO_FRAMES.upperAccent.titleEn} — ${SITE.brand}`}
               loading="eager"
-              decoding="async"
+              decoding="sync"
+              data-fade-img
             />
           </button>
         </figure>
@@ -123,19 +119,20 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
         >
           <button
             type="button"
-            class="plate-trigger"
+            class="plate-trigger img-skeleton-dark"
             data-open-photo
             data-photo-id={lowerPhoto.id}
             data-photo-group="all"
-            aria-label={`Xem ảnh lớn: ${HERO_FRAMES.lowerAccent.titleVi}`}
+            aria-label={`View full photo: ${HERO_FRAMES.lowerAccent.titleEn}`}
           >
             <img
               src={withBase(lowerPhoto.thumbSrc)}
               width={lowerPhoto.thumbWidth}
               height={lowerPhoto.thumbHeight}
-              alt={`${HERO_FRAMES.lowerAccent.titleVi} — ${SITE.brand}`}
+              alt={`${HERO_FRAMES.lowerAccent.titleEn} — ${SITE.brand}`}
               loading="eager"
-              decoding="async"
+              decoding="sync"
+              data-fade-img
             />
           </button>
         </figure>
@@ -184,7 +181,7 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
   .hero-title {
     display: flex;
     flex-direction: column;
-    gap: 0.06em;
+    gap: 0.1em;
     font-size: var(--text-display);
     line-height: 0.98;
     letter-spacing: -0.025em;
@@ -199,8 +196,9 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
     font-style: italic;
     font-weight: 300;
     color: var(--color-amber-sun);
-    font-size: 0.72em;
-    letter-spacing: -0.01em;
+    font-size: 0.54em;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
   }
 
   .hero-lead {
@@ -226,8 +224,8 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
     width: 100%;
     border-top: 1px solid var(--border-dark);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, auto));
-    gap: var(--space-4) var(--space-5);
+    grid-template-columns: repeat(2, minmax(0, auto));
+    gap: var(--space-4) var(--space-6);
   }
 
   .hero-meta dt {
@@ -374,7 +372,6 @@ const lowerPhoto = photosById.get(HERO_FRAMES.lowerAccent.id);
     }
 
     .hero-meta {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       margin-top: var(--space-6);
     }
   }

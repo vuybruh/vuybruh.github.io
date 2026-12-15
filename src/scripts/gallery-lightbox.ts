@@ -1,7 +1,8 @@
 /**
- * Interactive Concept Filter & Accessible Full-Screen Lightbox
- * - Filters the 73-photo archive smoothly by concept shoot
- * - Supports clicking ANY photo across Hero, Featured Reel, Story Band, or Archive
+ * Interactive Concept Filter, Thumbnail Skeleton Fade, & Full-Screen Lightbox
+ * - Filters the justified archive smoothly by concept shoot
+ * - Shows a warm woodland shimmer skeleton sized to the exact photo aspect ratio
+ *   until the full-resolution WebP finishes loading
  * - Full keyboard navigation (Escape, ArrowLeft, ArrowRight), touch swipe, focus restoration
  */
 
@@ -11,9 +12,7 @@ interface LightboxPhoto {
   thumbSrc: string;
   title: string;
   conceptEn: string;
-  conceptVi: string;
   displayDate: string;
-  camera: string;
   lens: string;
   focalLength: string;
   aperture: string;
@@ -23,7 +22,27 @@ interface LightboxPhoto {
   height: number;
 }
 
+function initImageSkeletons() {
+  const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('[data-fade-img]'));
+  for (const img of imgs) {
+    const parent = img.closest('.img-skeleton-dark, .img-skeleton-light');
+    if (img.complete && img.naturalWidth > 0) {
+      parent?.classList.add('is-loaded');
+      continue;
+    }
+    img.classList.add('is-pending');
+    const markReady = () => {
+      img.classList.remove('is-pending');
+      parent?.classList.add('is-loaded');
+    };
+    img.addEventListener('load', markReady, { once: true });
+    img.addEventListener('error', markReady, { once: true });
+  }
+}
+
 function initGalleryAndLightbox() {
+  initImageSkeletons();
+
   const dataScript = document.getElementById('vuyfoto-catalog-data');
   if (!dataScript?.textContent) return;
 
@@ -35,13 +54,13 @@ function initGalleryAndLightbox() {
   }
 
   const byId = new Map<string, LightboxPhoto>(catalog.map((p) => [p.id, p]));
+  const loadedFullUrls = new Set<string>();
 
   // --- Concept Filter & Progressive Show-More Logic ---
   const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-concept-filter]'));
   const archiveGrid = document.querySelector<HTMLElement>('[data-archive-grid]');
   const archiveItems = Array.from(document.querySelectorAll<HTMLElement>('[data-archive-item]'));
   const conceptNoteEl = document.querySelector<HTMLElement>('[data-concept-note]');
-  const conceptCountEl = document.querySelector<HTMLElement>('[data-concept-count]');
   const showAllWrap = document.querySelector<HTMLElement>('[data-archive-more-wrap]');
   const showAllBtn = document.querySelector<HTMLButtonElement>('[data-archive-show-all]');
   const initialLimit = Number(archiveGrid?.dataset.initialLimit || '18');
@@ -77,10 +96,6 @@ function initGalleryAndLightbox() {
     if (showAllWrap) {
       showAllWrap.hidden = slug !== 'all' || allExpanded || totalMatching <= initialLimit;
     }
-
-    if (conceptCountEl) {
-      conceptCountEl.textContent = `${totalMatching} khung hình`;
-    }
   };
 
   for (const btn of filterBtns) {
@@ -95,15 +110,15 @@ function initGalleryAndLightbox() {
     applyFilter(activeConcept);
   });
 
-  // --- Lightbox Controller ---
+  // --- Lightbox Controller with Aspect-Matched Full-Image Skeleton ---
   const dialog = document.getElementById('vuyfoto-lightbox') as HTMLDialogElement | null;
   if (!dialog) return;
 
+  const boxEl = dialog.querySelector<HTMLElement>('[data-lb-box]');
   const imgEl = dialog.querySelector<HTMLImageElement>('[data-lb-img]');
   const titleEl = dialog.querySelector<HTMLElement>('[data-lb-title]');
   const conceptEl = dialog.querySelector<HTMLElement>('[data-lb-concept]');
   const exifEl = dialog.querySelector<HTMLElement>('[data-lb-exif]');
-  const counterEl = dialog.querySelector<HTMLElement>('[data-lb-counter]');
   const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-lb-prev]');
   const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-lb-next]');
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lb-close]');
@@ -111,50 +126,74 @@ function initGalleryAndLightbox() {
   let currentSequence: LightboxPhoto[] = catalog;
   let currentIndex = 0;
   let lastTrigger: HTMLElement | null = null;
+  let loadToken = 0;
+
+  const sizeFrameBox = (item: LightboxPhoto) => {
+    if (!boxEl) return;
+    const ratio = item.width / Math.max(1, item.height);
+    const maxW = Math.max(240, window.innerWidth - (window.innerWidth > 700 ? 180 : 32));
+    const maxH = Math.max(240, window.innerHeight - 172);
+    let w = maxW;
+    let h = w / ratio;
+    if (h > maxH) {
+      h = maxH;
+      w = h * ratio;
+    }
+    boxEl.style.width = `${Math.round(w)}px`;
+    boxEl.style.height = `${Math.round(h)}px`;
+  };
 
   const renderLightbox = () => {
     const item = currentSequence[currentIndex];
-    if (!item || !imgEl) return;
+    if (!item || !imgEl || !boxEl) return;
 
-    imgEl.classList.add('is-loading');
-    const preloader = new Image();
-    preloader.onload = () => {
-      imgEl.src = item.fullSrc;
-      imgEl.width = item.width;
-      imgEl.height = item.height;
-      imgEl.alt = `${item.conceptVi} — ${item.title || 'Vuyfoto'}`;
-      imgEl.classList.remove('is-loading');
-    };
-    preloader.onerror = () => {
-      imgEl.src = item.thumbSrc;
-      imgEl.classList.remove('is-loading');
-    };
-    preloader.src = item.fullSrc;
-
-    // Show thumb immediately while full-res loads for zero blank flash
-    if (imgEl.src !== item.fullSrc) {
-      imgEl.src = item.thumbSrc;
-      imgEl.alt = `${item.conceptVi} — ${item.title || 'Vuyfoto'}`;
-    }
+    const myToken = ++loadToken;
+    sizeFrameBox(item);
 
     if (titleEl) {
-      titleEl.textContent = item.title || item.conceptVi;
+      titleEl.textContent = item.title || item.conceptEn;
     }
     if (conceptEl) {
-      conceptEl.textContent = `${item.conceptEn} · ${item.conceptVi}`;
+      conceptEl.textContent = item.conceptEn;
     }
     if (exifEl) {
       const parts = [
-        item.camera,
         item.lens,
         [item.focalLength, item.aperture, item.shutter, item.iso].filter(Boolean).join(' · '),
         item.displayDate,
       ].filter(Boolean);
       exifEl.textContent = parts.join('  /  ');
     }
-    if (counterEl) {
-      counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(currentSequence.length).padStart(2, '0')}`;
+
+    // If full-res already cached in this session, show immediately
+    if (loadedFullUrls.has(item.fullSrc)) {
+      imgEl.src = item.fullSrc;
+      imgEl.width = item.width;
+      imgEl.height = item.height;
+      imgEl.alt = `${item.conceptEn} — ${item.title || 'Vuyfoto'}`;
+      boxEl.classList.remove('is-loading');
+      return;
     }
+
+    // Show warm shimmer skeleton until full-resolution WebP finishes loading
+    boxEl.classList.add('is-loading');
+
+    const preloader = new Image();
+    preloader.onload = () => {
+      if (myToken !== loadToken) return;
+      loadedFullUrls.add(item.fullSrc);
+      imgEl.src = item.fullSrc;
+      imgEl.width = item.width;
+      imgEl.height = item.height;
+      imgEl.alt = `${item.conceptEn} — ${item.title || 'Vuyfoto'}`;
+      boxEl.classList.remove('is-loading');
+    };
+    preloader.onerror = () => {
+      if (myToken !== loadToken) return;
+      imgEl.src = item.thumbSrc;
+      boxEl.classList.remove('is-loading');
+    };
+    preloader.src = item.fullSrc;
   };
 
   const openLightbox = (photoId: string, group?: string, trigger?: HTMLElement) => {
@@ -179,11 +218,11 @@ function initGalleryAndLightbox() {
     const foundIdx = currentSequence.findIndex((p) => p.id === photoId);
     currentIndex = foundIdx >= 0 ? foundIdx : 0;
 
-    renderLightbox();
     if (!dialog.open) {
       dialog.showModal();
       document.body.style.overflow = 'hidden';
     }
+    renderLightbox();
   };
 
   const closeLightbox = () => {
@@ -200,7 +239,6 @@ function initGalleryAndLightbox() {
     renderLightbox();
   };
 
-  // Delegate clicks on any photo trigger across the page
   document.addEventListener('click', (e) => {
     const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-open-photo]');
     if (!target) return;
@@ -208,6 +246,12 @@ function initGalleryAndLightbox() {
     if (!id) return;
     e.preventDefault();
     openLightbox(id, target.dataset.photoGroup, target);
+  });
+
+  window.addEventListener('resize', () => {
+    if (dialog.open && currentSequence[currentIndex]) {
+      sizeFrameBox(currentSequence[currentIndex]);
+    }
   });
 
   prevBtn?.addEventListener('click', () => step(-1));
@@ -235,7 +279,6 @@ function initGalleryAndLightbox() {
     }
   });
 
-  // Touch swipe inside lightbox
   let touchStartX = 0;
   dialog.addEventListener(
     'touchstart',

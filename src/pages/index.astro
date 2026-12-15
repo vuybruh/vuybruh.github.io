@@ -17,11 +17,11 @@ const photosById = new Map(PHOTOS.map((p) => [p.id, p]));
 const conceptMap = new Map(CONCEPTS.map((c) => [c.slug, c]));
 
 const customTitles = new Map<string, string>();
-customTitles.set(HERO_FRAMES.primary.id, HERO_FRAMES.primary.titleVi);
-customTitles.set(HERO_FRAMES.upperAccent.id, HERO_FRAMES.upperAccent.titleVi);
-customTitles.set(HERO_FRAMES.lowerAccent.id, HERO_FRAMES.lowerAccent.titleVi);
+customTitles.set(HERO_FRAMES.primary.id, HERO_FRAMES.primary.titleEn);
+customTitles.set(HERO_FRAMES.upperAccent.id, HERO_FRAMES.upperAccent.titleEn);
+customTitles.set(HERO_FRAMES.lowerAccent.id, HERO_FRAMES.lowerAccent.titleEn);
 for (const item of FEATURED_REEL) {
-  customTitles.set(item.id, item.titleVi);
+  customTitles.set(item.id, item.titleEn);
 }
 
 const conceptOrder = new Map(CONCEPTS.map((c, idx) => [c.slug, idx]));
@@ -38,11 +38,9 @@ const orderedCatalog = [...PHOTOS]
       id: p.id,
       fullSrc: withBase(p.fullSrc),
       thumbSrc: withBase(p.thumbSrc),
-      title: customTitles.get(p.id) ?? c?.titleVi ?? 'Vuyfoto',
+      title: customTitles.get(p.id) ?? c?.titleEn ?? 'Vuyfoto',
       conceptEn: c?.titleEn ?? '',
-      conceptVi: c?.titleVi ?? '',
       displayDate: p.displayDate,
-      camera: p.camera,
       lens: p.lens,
       focalLength: p.focalLength,
       aperture: p.aperture,
@@ -58,11 +56,7 @@ const orderedCatalog = [...PHOTOS]
   <Header />
 
   <main>
-    <HeroShowcase
-      photosById={photosById}
-      totalPhotos={PHOTOS.length}
-      totalConcepts={CONCEPTS.length}
-    />
+    <HeroShowcase photosById={photosById} />
 
     <FeaturedReel photosById={photosById} />
 
