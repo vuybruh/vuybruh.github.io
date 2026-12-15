@@ -15,64 +15,45 @@ const banner = mePhotos['banner'];
 const picks = [
   {
     photo: mePhotos['pick1'],
-    title: 'Behind the Compact',
-    tag: 'STREET · MEMORIES',
     alt: 'Nguyễn Hồng Thúy Vy holding a compact camera in a conical hat — Vuyfoto',
     position: '50% 48%',
   },
   {
     photo: mePhotos['pick2'],
-    title: 'Sunlit Hillside Walk',
-    tag: 'STREET · DRIFT',
     alt: 'Walking along a sunlit hillside street with a green scarf — Vuyfoto',
     position: '50% 48%',
   },
   {
     photo: mePhotos['pick3'],
-    title: 'Beneath the Wires',
-    tag: 'GOTH · SKY',
     alt: 'Looking up at overcast utility lines in quiet twilight — Vuyfoto',
     position: '50% 44%',
   },
   {
     photo: mePhotos['pick4'],
-    title: 'Timber & Emerald Water',
-    tag: 'NATURE · STILLNESS',
     alt: 'Seated beside a wooden A-frame cabin along emerald water and misty hills — Vuyfoto',
     position: '50% 52%',
   },
   {
     photo: mePhotos['pick5'],
-    title: 'Deep Pine Silence',
-    tag: 'NATURE · GOTH',
     alt: 'Solitary figure on a dark pine woodland path — Vuyfoto',
     position: '50% 72%',
   },
   {
     photo: mePhotos['pick6'],
-    title: 'After Hours Glow',
-    tag: 'STREET · NIGHT',
     alt: 'Framing city lights from a dark stairway beneath a glowing streetlamp — Vuyfoto',
     position: '50% 45%',
   },
   {
     photo: mePhotos['pick7'],
-    title: 'Quiet Frequency',
-    tag: 'GOTH · YOUTH',
     alt: 'Resting beside green grass with silver headphones and dark sailor ribbon — Vuyfoto',
     position: '50% 42%',
   },
   {
     photo: mePhotos['pick8'],
-    title: 'Carved Wood Mirror',
-    tag: 'INTIMATE · STUDY',
     alt: 'Mirror reflection inside a warm wooden room with forest-green scarf — Vuyfoto',
     position: '50% 42%',
   },
-].filter(
-  (item): item is { photo: MePhotoItem; title: string; tag: string; alt: string; position: string } =>
-    Boolean(item.photo),
-);
+].filter((item): item is { photo: MePhotoItem; alt: string; position: string } => Boolean(item.photo));
 ---
 
 <section id="about" class="intro-section" aria-label="About Nguyễn Hồng Thúy Vy">
@@ -130,7 +111,7 @@ const picks = [
     </div>
   </div>
 
-  {/* Lower Editorial Row: Expanded Bio + 8-Photo Draggable Carousel with Overlaid Typography */}
+  {/* Lower Editorial Row: Expanded Bio + 8-Photo Draggable Carousel with One Giant Bleeding Word */}
   <div class="container intro-body-grid">
     <div class="intro-copy" data-reveal>
       <div class="intro-paragraphs">
@@ -148,30 +129,31 @@ const picks = [
 
     {picks.length > 0 && (
       <div class="intro-carousel" data-intro-carousel aria-roledescription="carousel" aria-label="Personal visual diary">
-        <div class="carousel-viewport" data-carousel-viewport>
-          <div class="carousel-track" data-carousel-track>
-            {picks.map((item, idx) => (
-              <div class="carousel-slide" data-carousel-slide={idx}>
-                <div class="slide-frame img-skeleton-dark">
-                  <img
-                    src={withBase(item.photo.src)}
-                    width={item.photo.width}
-                    height={item.photo.height}
-                    alt={item.alt}
-                    style={`object-position: ${item.position};`}
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                    decoding={idx < 3 ? 'sync' : 'async'}
-                    draggable="false"
-                    data-fade-img
-                  />
-                  <div class="slide-vignette" aria-hidden="true"></div>
-                  <div class="slide-overlay-type">
-                    <span class="slide-tag">{item.tag}</span>
-                    <span class="slide-title">{item.title}</span>
+        <div class="carousel-stage-wrap">
+          <span class="carousel-bleed-word" aria-hidden="true">
+            {SITE.intro.carouselWord}
+          </span>
+
+          <div class="carousel-viewport" data-carousel-viewport>
+            <div class="carousel-track" data-carousel-track>
+              {picks.map((item, idx) => (
+                <div class="carousel-slide" data-carousel-slide={idx}>
+                  <div class="slide-frame img-skeleton-dark">
+                    <img
+                      src={withBase(item.photo.src)}
+                      width={item.photo.width}
+                      height={item.photo.height}
+                      alt={item.alt}
+                      style={`object-position: ${item.position};`}
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      decoding={idx < 3 ? 'sync' : 'async'}
+                      draggable="false"
+                      data-fade-img
+                    />
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
@@ -182,7 +164,7 @@ const picks = [
               class={`carousel-dot ${idx === 0 ? 'is-active' : ''}`}
               role="tab"
               aria-selected={idx === 0 ? 'true' : 'false'}
-              aria-label={`Show ${item.title}`}
+              aria-label={`Show slide ${idx + 1}`}
               data-carousel-dot={idx}
             />
           ))}
@@ -223,7 +205,6 @@ const picks = [
     object-position: 50% 48%;
   }
 
-  /* Seamless soft top fade from Hero (#231b15) and bottom fade into deep forest (#19241c) */
   .banner-fade-mask {
     position: absolute;
     inset: 0;
@@ -349,11 +330,11 @@ const picks = [
 
   /* Lower Content Row: Expanded Bio + 8-Slide Carousel */
   .intro-body-grid {
-    margin-top: clamp(2rem, 4vw, 3.25rem);
+    margin-top: clamp(2.5rem, 4.8vw, 4rem);
     display: grid;
-    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: center;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(2.25rem, 5.5vw, 5rem);
   }
 
   .intro-copy {
@@ -391,12 +372,38 @@ const picks = [
     color: var(--color-amber-sun);
   }
 
-  /* 8-Photo Auto-Sliding Draggable Carousel with Overlaid Typography */
+  /* 8-Photo Carousel with One Giant Shared Bleeding Typography Word */
   .intro-carousel {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
     min-width: 0;
+  }
+
+  .carousel-stage-wrap {
+    position: relative;
+    overflow: visible;
+    padding-top: 0.45rem;
+  }
+
+  .carousel-bleed-word {
+    position: absolute;
+    top: clamp(-2.75rem, -3.9vw, -1.6rem);
+    left: clamp(-2.6rem, -3.4vw, -0.75rem);
+    z-index: 6;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(3.3rem, 6.2vw, 5.75rem);
+    line-height: 0.88;
+    letter-spacing: -0.03em;
+    color: var(--color-linen-bright);
+    text-shadow:
+      0 14px 36px rgba(9, 14, 10, 0.72),
+      0 3px 10px rgba(9, 14, 10, 0.52);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
   }
 
   .carousel-viewport {
@@ -411,6 +418,17 @@ const picks = [
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  .carousel-viewport::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 36%;
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(14, 21, 16, 0.46) 0%, transparent 100%);
+    pointer-events: none;
   }
 
   .carousel-viewport.is-dragging {
@@ -446,44 +464,6 @@ const picks = [
     object-fit: cover;
     pointer-events: none;
     display: block;
-  }
-
-  .slide-vignette {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 42%, rgba(14, 21, 16, 0.82) 100%);
-    pointer-events: none;
-  }
-
-  .slide-overlay-type {
-    position: absolute;
-    left: 1.25rem;
-    right: 1.25rem;
-    bottom: 1.1rem;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
-    pointer-events: none;
-  }
-
-  .slide-title {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(1.25rem, 1.8vw, 1.65rem);
-    color: var(--color-linen-bright);
-    line-height: 1.1;
-    text-shadow: 0 2px 12px rgba(10, 15, 11, 0.6);
-  }
-
-  .slide-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    color: var(--color-amber-sun);
-    white-space: nowrap;
-    order: 2;
   }
 
   /* 8 Dots Indicator Below */
@@ -531,23 +511,19 @@ const picks = [
 
     .intro-body-grid {
       grid-template-columns: 1fr;
-      gap: var(--space-6);
+      gap: var(--space-7);
+    }
+
+    .carousel-bleed-word {
+      top: -1.65rem;
+      left: -0.45rem;
+      font-size: clamp(2.85rem, 11vw, 4.2rem);
     }
   }
 
   @media (max-width: 560px) {
     .intro-avatar-card {
       width: 170px;
-    }
-
-    .slide-overlay-type {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.2rem;
-    }
-
-    .slide-tag {
-      order: 0;
     }
   }
 

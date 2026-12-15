@@ -24,6 +24,7 @@ export const SITE = {
     ],
     themes: 'Goth · Street · Nature',
     bannerCaption: 'Portrait & Visual Journal',
+    carouselWord: 'Fragments',
   },
 
   featured: {
