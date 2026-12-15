@@ -79,57 +79,41 @@ function initIntroCarousel() {
       }
     }
 
-    if (prefersReducedMotion) {
-      incoming.style.transition = 'none';
-      incoming.style.transform = 'translate3d(0, 0, 0)';
-      incoming.style.opacity = '0';
-      incoming.style.zIndex = '3';
+    const enterShift = prefersReducedMotion ? 8 : 14;
+    const exitShift = prefersReducedMotion ? 6 : 10;
+    const startScale = prefersReducedMotion ? 1.03 : 1.07;
 
-      outgoing.style.transition = 'none';
-      outgoing.style.transform = 'translate3d(0, 0, 0)';
-      outgoing.style.opacity = '1';
-      outgoing.style.zIndex = '2';
+    // Set initial entering position off-edge with gentle lens zoom-in
+    incoming.style.transition = 'none';
+    incoming.style.zIndex = '3';
+    incoming.style.opacity = '0';
+    incoming.style.transform = dir > 0 ? `translate3d(${enterShift}%, 0, 0)` : `translate3d(-${enterShift}%, 0, 0)`;
 
-      void incoming.offsetWidth;
-
-      incoming.style.transition = `opacity 520ms ${EASE_FADE}`;
-      incoming.style.opacity = '1';
-
-      outgoing.style.transition = `opacity 520ms ${EASE_FADE}`;
-      outgoing.style.opacity = '0';
-    } else {
-      // Set initial entering position off-edge with gentle lens zoom-in
-      incoming.style.transition = 'none';
-      incoming.style.zIndex = '3';
-      incoming.style.opacity = '0';
-      incoming.style.transform = dir > 0 ? 'translate3d(14%, 0, 0)' : 'translate3d(-14%, 0, 0)';
-
-      if (inImg) {
-        inImg.style.transition = 'none';
-        inImg.style.transform = 'scale(1.07)';
-      }
-
-      outgoing.style.transition = 'none';
-      outgoing.style.zIndex = '2';
-      outgoing.style.opacity = '1';
-      outgoing.style.transform = 'translate3d(0, 0, 0)';
-
-      // Commit starting frame before triggering GPU transitions
-      void incoming.offsetWidth;
-
-      incoming.style.transition = `transform 780ms ${EASE_SLIDE}, opacity 600ms ${EASE_FADE}`;
-      incoming.style.transform = 'translate3d(0, 0, 0)';
-      incoming.style.opacity = '1';
-
-      if (inImg) {
-        inImg.style.transition = `transform 1050ms ${EASE_ZOOM}`;
-        inImg.style.transform = 'scale(1)';
-      }
-
-      outgoing.style.transition = `transform 780ms ${EASE_SLIDE}, opacity 600ms ${EASE_FADE}`;
-      outgoing.style.transform = dir > 0 ? 'translate3d(-10%, 0, 0)' : 'translate3d(10%, 0, 0)';
-      outgoing.style.opacity = '0';
+    if (inImg) {
+      inImg.style.transition = 'none';
+      inImg.style.transform = `scale(${startScale})`;
     }
+
+    outgoing.style.transition = 'none';
+    outgoing.style.zIndex = '2';
+    outgoing.style.opacity = '1';
+    outgoing.style.transform = 'translate3d(0, 0, 0)';
+
+    // Commit starting frame before triggering GPU transitions
+    void incoming.offsetWidth;
+
+    incoming.style.transition = `transform 780ms ${EASE_SLIDE}, opacity 600ms ${EASE_FADE}`;
+    incoming.style.transform = 'translate3d(0, 0, 0)';
+    incoming.style.opacity = '1';
+
+    if (inImg) {
+      inImg.style.transition = `transform 1050ms ${EASE_ZOOM}`;
+      inImg.style.transform = 'scale(1)';
+    }
+
+    outgoing.style.transition = `transform 780ms ${EASE_SLIDE}, opacity 600ms ${EASE_FADE}`;
+    outgoing.style.transform = dir > 0 ? `translate3d(-${exitShift}%, 0, 0)` : `translate3d(${exitShift}%, 0, 0)`;
+    outgoing.style.opacity = '0';
 
     outgoing.classList.remove('is-active');
     incoming.classList.add('is-active');

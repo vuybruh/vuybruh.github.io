@@ -2,18 +2,21 @@
  * Orchestrated scroll-driven & interactive motion for Vuyfoto:
  * 1. Global reading hairline progress (--scroll-progress)
  * 2. Hero layered photographic parallax & gentle scale
- * 3. Infinite-loop dual-row Selected Frames ribbons:
+ * 3. Atmospheric banner subtle drift in the About chapter
+ * 4. Infinite-loop dual-row Fleeting Hours ribbons:
  *    - Top 6 & bottom 6 loop seamlessly in both directions
  *    - Freely draggable via mouse or touch with inertial glide
  *    - Scroll deltas accumulate onto the current offset, so releasing the mouse
  *      and continuing to scroll moves smoothly from that exact point
- * 4. Opposing-column parallax in the "Let it happen" woodland story band
- * 5. Scroll-triggered entrance glides
+ * 5. Opposing-column parallax in the "Let it happen" woodland story band
+ * 6. Gentle scroll-triggered entrance glides
  *
- * Strictly honors `prefers-reduced-motion: reduce`.
+ * Uses a calmer motion scale when `prefers-reduced-motion: reduce` is enabled
+ * at the OS level so scroll-linked portfolio motion stays responsive and smooth.
  */
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionScale = prefersReducedMotion ? 0.72 : 1;
 const rootEl = document.documentElement;
 
 function clamp(v: number, min: number, max: number): number {
@@ -68,6 +71,9 @@ function initScrollAndReelMotion() {
   const heroSection = document.querySelector<HTMLElement>('[data-hero-stage]');
   const heroLayers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax-speed]'));
 
+  const introSection = document.querySelector<HTMLElement>('#about');
+  const introBannerImg = document.querySelector<HTMLElement>('[data-banner-parallax]');
+
   const reelSection = document.querySelector<HTMLElement>('[data-reel-section]');
   const reelBar = document.querySelector<HTMLElement>('[data-reel-progress]');
 
@@ -75,7 +81,7 @@ function initScrollAndReelMotion() {
   const storyColLeft = document.querySelector<HTMLElement>('[data-story-col="left"]');
   const storyColRight = document.querySelector<HTMLElement>('[data-story-col="right"]');
 
-  // Set up infinite draggable tracks (works even under reduced motion for manual dragging)
+  // Set up infinite draggable tracks
   const tracks: InfiniteTrack[] = [];
   const viewports = Array.from(document.querySelectorAll<HTMLElement>('[data-reel-viewport]'));
 
@@ -121,6 +127,15 @@ function initScrollAndReelMotion() {
       }
     }
   };
+
+  if ('ResizeObserver' in window && tracks.length > 0) {
+    const ro = new ResizeObserver(() => {
+      measureTracks();
+    });
+    for (const track of tracks) {
+      ro.observe(track.firstSet);
+    }
+  }
 
   const requestTick = () => {
     if (!rafId) {
@@ -210,10 +225,10 @@ function initScrollAndReelMotion() {
     window.addEventListener('pointercancel', endDrag);
   }
 
-  const SCROLL_REEL_SPEED = 0.42;
+  const SCROLL_REEL_SPEED = 0.58 * motionScale;
 
   const renderFrame = () => {
-    currentScrollY += (targetScrollY - currentScrollY) * 0.14;
+    currentScrollY += (targetScrollY - currentScrollY) * 0.16;
     if (Math.abs(targetScrollY - currentScrollY) < 0.15) {
       currentScrollY = targetScrollY;
     }
@@ -228,22 +243,33 @@ function initScrollAndReelMotion() {
     let keepAnimating = Math.abs(targetScrollY - currentScrollY) >= 0.15;
 
     // 1. Hero parallax layers
-    if (!prefersReducedMotion && heroSection && currentScrollY < window.innerHeight * 1.5) {
+    if (heroSection && currentScrollY < window.innerHeight * 1.6) {
       const heroProgress = clamp(currentScrollY / Math.max(1, heroSection.offsetHeight), 0, 1.2);
       for (const el of heroLayers) {
         const speed = Number(el.dataset.parallaxSpeed || '0');
         const scaleAmt = Number(el.dataset.parallaxScale || '0');
-        const shiftY = heroProgress * speed * 120;
-        const scale = 1 + heroProgress * scaleAmt;
+        const shiftY = heroProgress * speed * 130 * motionScale;
+        const scale = 1 + heroProgress * scaleAmt * motionScale;
         el.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
       }
     }
 
-    // 2. Infinite dual-row Selected Frames: inertial drag + incremental scroll continuation
+    // 2. Subtle atmospheric banner parallax in About section
+    if (introSection && introBannerImg) {
+      const rect = introSection.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.top < vh * 1.15 && rect.bottom > -vh * 0.15) {
+        const p = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
+        const driftY = (p - 0.5) * 44 * motionScale;
+        introBannerImg.style.transform = `translate3d(0, ${driftY.toFixed(2)}px, 0) scale(1.08)`;
+      }
+    }
+
+    // 3. Infinite dual-row Fleeting Hours: inertial drag + incremental scroll continuation
     if (reelSection && tracks.length > 0) {
       const rect = reelSection.getBoundingClientRect();
       const vh = window.innerHeight;
-      const inScrollZone = rect.top < vh * 1.25 && rect.bottom > -vh * 0.25;
+      const inScrollZone = rect.top < vh * 1.3 && rect.bottom > -vh * 0.3;
 
       if (reelBar) {
         const p = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
@@ -251,12 +277,13 @@ function initScrollAndReelMotion() {
       }
 
       for (const track of tracks) {
+        if (track.setWidth <= 0) measureTracks();
         if (track.setWidth <= 0) continue;
 
         let changed = false;
 
         // Continue seamlessly from current offset when scrolling (never snaps back!)
-        if (!prefersReducedMotion && !track.dragging && inScrollZone && Math.abs(scrollDelta) > 0.01) {
+        if (!track.dragging && inScrollZone && Math.abs(scrollDelta) > 0.01) {
           track.offset += track.dir * scrollDelta * SCROLL_REEL_SPEED;
           changed = true;
         }
@@ -278,13 +305,13 @@ function initScrollAndReelMotion() {
       }
     }
 
-    // 3. Opposing-column parallax in "Let it happen" woodland band
-    if (!prefersReducedMotion && storySection && storyColLeft && storyColRight) {
+    // 4. Opposing-column parallax in "Let it happen" woodland band
+    if (storySection && storyColLeft && storyColRight) {
       const rect = storySection.getBoundingClientRect();
       const vh = window.innerHeight;
       if (rect.top < vh * 1.15 && rect.bottom > -vh * 0.15) {
         const p = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-        const offset = (p - 0.5) * 56;
+        const offset = (p - 0.5) * 64 * motionScale;
         storyColLeft.style.transform = `translate3d(0, ${(-offset).toFixed(2)}px, 0)`;
         storyColRight.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
       }
@@ -302,32 +329,30 @@ function initScrollAndReelMotion() {
     requestTick();
   };
 
-  if (!prefersReducedMotion) {
-    rootEl.classList.add('js-motion');
+  rootEl.classList.add('js-motion');
 
-    // Gentle scroll-triggered glide reveals
-    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.setAttribute('data-reveal', 'visible');
-              observer.unobserve(entry.target);
-            }
+  // Gentle scroll-triggered glide reveals
+  const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-reveal', 'visible');
+            observer.unobserve(entry.target);
           }
-        },
-        { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
-      );
-
-      for (const el of revealEls) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
-          el.setAttribute('data-reveal', 'visible');
-        } else {
-          el.setAttribute('data-reveal', 'pending');
-          observer.observe(el);
         }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+    );
+
+    for (const el of revealEls) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.setAttribute('data-reveal', 'visible');
+      } else {
+        el.setAttribute('data-reveal', 'pending');
+        observer.observe(el);
       }
     }
   }
@@ -340,7 +365,10 @@ function initScrollAndReelMotion() {
 
   measureTracks();
   // Re-measure once web fonts / images finalize layout
-  window.addEventListener('load', measureTracks, { once: true });
+  window.addEventListener('load', () => {
+    measureTracks();
+    requestTick();
+  }, { once: true });
   renderFrame();
 }
 

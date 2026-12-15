@@ -303,7 +303,7 @@ html.js-motion [data-reveal='visible'] {
   opacity: 0;
 }
 
-/* Respect reduced motion preferences */
+/* Respect reduced motion preferences while preserving calm portfolio scroll transitions */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -312,16 +312,5 @@ html.js-motion [data-reveal='visible'] {
   .img-skeleton-dark,
   .img-skeleton-light {
     animation: none !important;
-  }
-
-  [data-reveal],
-  [data-fade-img],
-  .btn-primary,
-  .btn-ghost-dark,
-  .btn-pine,
-  .btn-outline-light {
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
   }
 }

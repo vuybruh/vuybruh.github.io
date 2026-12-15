@@ -69,6 +69,7 @@ const picks = [
           loading="eager"
           decoding="sync"
           data-fade-img
+          data-banner-parallax
         />
         <div class="banner-fade-mask"></div>
       </div>
@@ -216,6 +217,8 @@ const picks = [
     height: 100%;
     object-fit: cover;
     object-position: 50% 48%;
+    will-change: transform;
+    transform: scale(1.08);
   }
 
   /* Soft sunlit-linen atmospheric veil melting top & bottom edges seamlessly */
