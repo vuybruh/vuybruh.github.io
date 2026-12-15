@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import HeroShowcase from '../components/HeroShowcase.astro';
 import FeaturedReel from '../components/FeaturedReel.astro';
 import PhilosophyBand from '../components/PhilosophyBand.astro';
-import GalleryArchive from '../components/GalleryArchive.astro';
+import AlbumGrid from '../components/AlbumGrid.astro';
 import AboutNotes from '../components/AboutNotes.astro';
 import Lightbox from '../components/Lightbox.astro';
 import Footer from '../components/Footer.astro';
@@ -62,7 +62,7 @@ const orderedCatalog = [...PHOTOS]
 
     <PhilosophyBand photosById={photosById} />
 
-    <GalleryArchive photos={PHOTOS} />
+    <AlbumGrid photosById={photosById} />
 
     <AboutNotes />
   </main>

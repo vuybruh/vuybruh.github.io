@@ -138,7 +138,8 @@ A committed woodland-to-timber spectrum spanning shaded pine greens, roasted wal
 - **Header Height:** Fixed `4.25rem` (`68px`) timber-glass bar that adapts automatically from deep forest to sunlit linen as the visitor crosses into the Concept Archive.
 - **Asymmetric Hero Split:** `0.92fr / 1.28fr` desktop split placing three layered parallax photographic plates immediately in the first viewport; collapses gracefully below `1020px` with photography leading above copy.
 - **Scroll-Driven Featured Corridor:** Dual-row opposing-velocity horizontal cinema ribbon translating vertical scroll progress into counter-directional glide (`Row 1` left, `Row 2` right) on viewports `>= 900px`, with native touch horizontal scroll-snap on mobile.
-- **True-Ratio Justified Archive:** Gapless flex-row justified gallery (`--row-height: clamp(220px, 23vw, 310px)` desktop, `155px` mobile) where each tile grows proportionally to its natural `aspect-ratio`, packing portrait, landscape, and cinema frames edge-to-edge without vertical holes.
+- **Concept Album Shelves (Home):** Four-column desktop grid (`2` columns tablet, `1` column mobile) of bespoke `1:1` square album sleeves framed by an inner linen hairline border, editorial cover typography (`VUYFOTO`, date stamp, italic `Spectral` title), and a floating filmstrip preview banner that scrubs/cycles through inner album photographs on hover.
+- **Dedicated Album Pages (`/albums/<slug>/`):** Tone-matched woodland hero banner with square cover plate followed by a gapless justified flex-row gallery of every photograph in that shoot, full-screen Lightbox with aspect-matched shimmer skeleton, and Previous/Next Album chapter navigation.
 - **Loading Skeletons:** Warm woodland-dark (`.img-skeleton-dark`) and sunlit-linen (`.img-skeleton-light`) shimmer skeletons hold exact image aspect ratios until thumbnails and full-resolution 2048px Lightbox frames finish loading.
 
 ## Elevation & Depth

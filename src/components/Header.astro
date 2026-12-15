@@ -1,19 +1,30 @@
 ---
 import { SITE } from '../data/site';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  isSubpage?: boolean;
+}
+
+const { isSubpage = false } = Astro.props;
+const homeLink = isSubpage ? withBase('') : '#top';
+const featuredLink = isSubpage ? `${withBase('')}#featured` : '#featured';
+const archiveLink = isSubpage ? `${withBase('')}#archive` : '#archive';
+const notesLink = isSubpage ? `${withBase('')}#notes` : '#notes';
 ---
 
 <header class="site-header" data-site-header>
   <div class="container header-inner">
-    <a class="brand-mark" href="#top" aria-label="Vuyfoto — Back to top">
+    <a class="brand-mark" href={homeLink} aria-label="Vuyfoto — Home">
       <span class="brand-name">{SITE.brand}</span>
       <span class="brand-sep" aria-hidden="true">/</span>
       <span class="brand-person">{SITE.photographer}</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
-      <a href="#featured">Featured</a>
-      <a href="#archive">Archive</a>
-      <a href="#notes">Notes</a>
+      <a href={featuredLink}>Featured</a>
+      <a href={archiveLink}>Archive</a>
+      <a href={notesLink}>Notes</a>
       <a
         class="nav-handle"
         href={SITE.socials[0].url}

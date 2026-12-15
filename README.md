@@ -13,10 +13,12 @@ Portfolio nhiếp ảnh cá nhân của **Nguyễn Hồng Thúy Vy (Vuyfoto)** t
 │   │   ├── site.ts               # Chỉnh tên, bio, ghi chú chụp ảnh & link mạng xã hội tại đây
 │   │   ├── concepts.ts           # Chỉnh tên concept, thứ tự bộ ảnh & danh sách ảnh nổi bật tại đây
 │   │   └── photos.generated.ts   # Tự động sinh khi chạy `npm run photos`
-│   ├── components/               # Từng phần giao diện tách biệt (Hero, FeaturedReel, Archive, Lightbox...)
-│   ├── scripts/                  # Hiệu ứng chuyển động theo thanh cuộn & bộ lọc / lightbox
+│   ├── components/               # Từng phần giao diện tách biệt (Hero, FeaturedReel, AlbumGrid, Lightbox...)
+│   ├── scripts/                  # Hiệu ứng cuộn, banner preview khi hover bìa album & lightbox
 │   ├── styles/                   # Hệ thống màu sắc, typography & bố cục (`tokens.css`, `global.css`)
-│   └── pages/index.astro         # Trang chính
+│   └── pages/
+│       ├── index.astro           # Trang chính với 8 bìa album vuông
+│       └── albums/[slug].astro   # Trang xem trọn bộ ảnh của từng album concept
 └── .github/workflows/deploy.yml  # Workflow tự động build & deploy GitHub Pages khi push lên `main`
 ```
 

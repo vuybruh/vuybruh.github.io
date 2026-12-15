@@ -5,6 +5,8 @@ export interface ConceptMeta {
   shortNote: string;
   dateLabel: string;
   tone: 'forest' | 'walnut' | 'meadow' | 'twilight';
+  coverId: string;
+  previewIds: string[];
 }
 
 export interface FeaturedFrameConfig {
@@ -13,8 +15,8 @@ export interface FeaturedFrameConfig {
   titleVi: string;
 }
 
-// 8 curated shoots ordered to move harmoniously from sunlit canopy & amber wood through meadow & dusk.
-// Edit titles, order, or descriptions anytime without touching UI code.
+// 8 curated concept albums with bespoke square cover & quick-preview frames.
+// Edit titles, coverId, previewIds, order, or descriptions anytime without touching UI code.
 export const CONCEPTS: ConceptMeta[] = [
   {
     slug: 'dappled-canopy',
@@ -23,6 +25,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Nắng sớm lọt qua vòm cây, trang sách mở trên cỏ và ánh xanh dịu mắt.',
     dateLabel: '13 · 12 · 2026',
     tone: 'forest',
+    coverId: 'dsc04874-edited',
+    previewIds: [
+      'dsc04874-edited',
+      'dsc04946-edited',
+      'dsc05036-edited',
+      'dsc04907-edited',
+      'dsc04990-edited',
+    ],
   },
   {
     slug: 'amber-room',
@@ -31,6 +41,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Ánh chiều ấm tràn qua rèm gỗ nâu, khung gương cũ và bàn cờ nhỏ yên tĩnh.',
     dateLabel: '12 · 12 · 2026',
     tone: 'walnut',
+    coverId: 'dsc04758',
+    previewIds: [
+      'dsc04758',
+      'dsc04756',
+      'dsc04789-edited',
+      'dsc04797-edited',
+      'dsc04716-edited',
+    ],
   },
   {
     slug: 'meadow-guitar',
@@ -39,6 +57,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Cỏ cao quá đầu gối, tiếng đàn gỗ, tai nghe và hoàng hôn tràn qua cầu đi bộ.',
     dateLabel: '22 · 11 · 2026',
     tone: 'meadow',
+    coverId: 'dsc00011-edited',
+    previewIds: [
+      'dsc00011-edited',
+      'dsc00235-edited',
+      'dsc00063-edited',
+      'dsc00146-edited',
+      'dsc09978-edited',
+    ],
   },
   {
     slug: 'dusk-nocturne',
@@ -47,6 +73,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Tán cây sẫm màu lúc chập tối, ánh flash trực diện và những vệt chuyển động mơ hồ.',
     dateLabel: '06 · 12 · 2026',
     tone: 'twilight',
+    coverId: 'dsc04210-edited',
+    previewIds: [
+      'dsc04210-edited',
+      'dsc04166-edited',
+      'dsc04274-edited',
+      'dsc04289-edited',
+      'dsc04293-edited',
+    ],
   },
   {
     slug: 'golden-horizon',
@@ -55,6 +89,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Mặt cỏ nghiêng nắng vàng, chiếc máy ảnh compact và chân trời xanh lúc cuối ngày.',
     dateLabel: '10 · 12 · 2026',
     tone: 'meadow',
+    coverId: 'dsc04441-edited',
+    previewIds: [
+      'dsc04441-edited',
+      'dsc04547-edited',
+      'dsc04518-edited',
+      'dsc04575-edited',
+      'dsc04550-edited',
+    ],
   },
   {
     slug: 'quiet-field',
@@ -63,6 +105,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Đồng phục thủy thủ, tai nghe bạc và một buổi chiều thả trôi trên bãi cỏ.',
     dateLabel: '02 · 12 · 2026',
     tone: 'forest',
+    coverId: 'dsc01118-edited',
+    previewIds: [
+      'dsc01118-edited',
+      'dsc01067-edited',
+      'dsc01115-edited',
+      'dsc01094-edited',
+      'dsc01172-edited',
+    ],
   },
   {
     slug: 'riverside-drift',
@@ -71,6 +121,14 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Lan can cầu cũ bên mặt nước lặng, sắc nâu ấm và chiếc lá khô trong nắng chiều.',
     dateLabel: '08 · 11 · 2026',
     tone: 'walnut',
+    coverId: 'dsc09673-edited',
+    previewIds: [
+      'dsc09673-edited',
+      'dsc08982-edited',
+      'dsc09167-edited',
+      'dsc09614-edited',
+      'dsc08327-edited',
+    ],
   },
   {
     slug: 'silent-glade',
@@ -79,6 +137,13 @@ export const CONCEPTS: ConceptMeta[] = [
     shortNote: 'Những khung hình lặng lẽ giữa khoảng rừng sáng, giữ lại nhịp thở chậm rãi.',
     dateLabel: '14 · 11 · 2026',
     tone: 'forest',
+    coverId: 'dsc00004-edited',
+    previewIds: [
+      'dsc00004-edited',
+      'dsc00341-edited',
+      'dsc00178-edited',
+      'dsc09967-edited',
+    ],
   },
 ];
 
