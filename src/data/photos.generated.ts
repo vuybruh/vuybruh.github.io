@@ -23,6 +23,14 @@ export interface PhotoItem {
   iso: string;
 }
 
+export interface MePhotoItem {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  aspectRatio: number;
+}
+
 export const PHOTOS: PhotoItem[] = [
   {
     "id": "dsc04865-edited",
@@ -1558,3 +1566,48 @@ export const PHOTOS: PhotoItem[] = [
     "iso": "ISO 800"
   }
 ];
+
+export const ME_PHOTOS: Record<string, MePhotoItem> = {
+  "main-avatar": {
+    "id": "main-avatar",
+    "src": "photos/me/main-avatar.webp",
+    "width": 1280,
+    "height": 1024,
+    "aspectRatio": 1.25
+  },
+  "banner": {
+    "id": "banner",
+    "src": "photos/me/banner.webp",
+    "width": 1920,
+    "height": 1280,
+    "aspectRatio": 1.5
+  },
+  "pick1": {
+    "id": "pick1",
+    "src": "photos/me/pick1.webp",
+    "width": 854,
+    "height": 1280,
+    "aspectRatio": 0.667
+  },
+  "pick2": {
+    "id": "pick2",
+    "src": "photos/me/pick2.webp",
+    "width": 1280,
+    "height": 854,
+    "aspectRatio": 1.499
+  },
+  "pick3": {
+    "id": "pick3",
+    "src": "photos/me/pick3.webp",
+    "width": 1440,
+    "height": 960,
+    "aspectRatio": 1.5
+  },
+  "pick4": {
+    "id": "pick4",
+    "src": "photos/me/pick4.webp",
+    "width": 1440,
+    "height": 960,
+    "aspectRatio": 1.5
+  }
+};

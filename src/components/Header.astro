@@ -8,6 +8,7 @@ interface Props {
 
 const { isSubpage = false } = Astro.props;
 const homeLink = isSubpage ? withBase('') : '#top';
+const aboutLink = isSubpage ? `${withBase('')}#about` : '#about';
 const featuredLink = isSubpage ? `${withBase('')}#featured` : '#featured';
 const archiveLink = isSubpage ? `${withBase('')}#archive` : '#archive';
 const notesLink = isSubpage ? `${withBase('')}#notes` : '#notes';
@@ -22,6 +23,7 @@ const notesLink = isSubpage ? `${withBase('')}#notes` : '#notes';
     </a>
 
     <nav class="site-nav" aria-label="Primary navigation">
+      <a href={aboutLink}>About</a>
       <a href={featuredLink}>Featured</a>
       <a href={archiveLink}>Archive</a>
       <a href={notesLink}>Notes</a>

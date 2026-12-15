@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import HeroShowcase from '../components/HeroShowcase.astro';
+import PhotographerIntro from '../components/PhotographerIntro.astro';
 import FeaturedReel from '../components/FeaturedReel.astro';
 import PhilosophyBand from '../components/PhilosophyBand.astro';
 import AlbumGrid from '../components/AlbumGrid.astro';
@@ -10,7 +11,7 @@ import Lightbox from '../components/Lightbox.astro';
 import Footer from '../components/Footer.astro';
 
 import { CONCEPTS, FEATURED_REEL, HERO_FRAMES } from '../data/concepts';
-import { PHOTOS } from '../data/photos.generated';
+import { ME_PHOTOS, PHOTOS } from '../data/photos.generated';
 import { withBase } from '../utils/paths';
 
 const photosById = new Map(PHOTOS.map((p) => [p.id, p]));
@@ -57,6 +58,8 @@ const orderedCatalog = [...PHOTOS]
 
   <main>
     <HeroShowcase photosById={photosById} />
+
+    <PhotographerIntro mePhotos={ME_PHOTOS} />
 
     <FeaturedReel photosById={photosById} />
 

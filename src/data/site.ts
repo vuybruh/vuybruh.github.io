@@ -15,6 +15,13 @@ export const SITE = {
     secondaryCta: 'Concept Archive',
   },
 
+  intro: {
+    greetingPrefix: 'Hi, I am',
+    name: 'Nguyễn Hồng Thúy Vy',
+    bio: 'A photographer capturing raw moments and multifaceted beauty across goth, street, and nature. Weaving artistry with visual storytelling, I craft frames that linger—where every shot echoes authenticity, depth, and soul.',
+    themes: 'Goth · Street · Nature',
+  },
+
   featured: {
     headingEn: 'Fleeting Hours',
     lead: 'A quiet glimpse across sun-drenched fields, warm timber light, and late-dusk flash — take a moment to see if this mood and color world feels like yours.',
