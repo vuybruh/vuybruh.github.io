@@ -184,8 +184,9 @@ const picks = [
   /* Full-Bleed Soft-Blended Banner Stage on Light Ground */
   .intro-banner-stage {
     position: relative;
+    z-index: 1;
     width: 100%;
-    min-height: clamp(380px, 44vw, 520px);
+    min-height: clamp(360px, 40vw, 480px);
     display: flex;
     align-items: stretch;
     overflow: hidden;
@@ -231,9 +232,9 @@ const picks = [
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-top: clamp(3.5rem, 6.5vw, 5.5rem);
-    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-    gap: clamp(2rem, 4vw, 3.25rem);
+    padding-top: clamp(3.25rem, 5.5vw, 4.75rem);
+    padding-bottom: clamp(1rem, 2vw, 1.5rem);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
   }
 
   .intro-top-header {
@@ -326,10 +327,12 @@ const picks = [
 
   /* Lower Content Row: Justified Bio + 8-Slide Carousel */
   .intro-body-grid {
-    margin-top: clamp(3rem, 5.8vw, 4.75rem);
+    position: relative;
+    z-index: 4;
+    margin-top: clamp(0.15rem, 0.6vw, 0.5rem);
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(2.25rem, 5.5vw, 5rem);
   }
 
@@ -373,6 +376,9 @@ const picks = [
 
   /* 8-Photo Carousel with Double-Scale Oversized Signature Word at Top-Left */
   .intro-carousel {
+    position: relative;
+    z-index: 5;
+    margin-top: clamp(-8.5rem, -11vw, -5.5rem);
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
@@ -497,6 +503,11 @@ const picks = [
     .intro-body-grid {
       grid-template-columns: 1fr;
       gap: 5.25rem;
+      margin-top: 0.25rem;
+    }
+
+    .intro-carousel {
+      margin-top: 0;
     }
 
     .carousel-bleed-word {
