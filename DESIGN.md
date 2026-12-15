@@ -21,6 +21,7 @@ colors:
   ink-bark: "#5c4331"
   pine-action: "#294432"
   pine-action-hover: "#1e3325"
+  crimson-ink: "#a33434"
 typography:
   display:
     fontFamily: "Spectral, Georgia, 'Times New Roman', serif"
@@ -111,6 +112,7 @@ A committed woodland-to-timber spectrum spanning shaded pine greens, roasted wal
 ### Secondary
 - **Wood Cedar** (`#7a5236`): Warm timber accent bridging green foliage and linen—used for section headings on light surfaces, hover plate borders, and scroll progress gradients.
 - **Sage Mist** (`#a9baa8`): Botanical-tinted secondary text on deep forest surfaces (maintains ≥ 6:1 contrast against `#141e17`, replacing neutral grays).
+- **Crimson Ink** (`#a33434`): Deep seal-red signature ink used for the oversized `Fragments` handwritten accent over the light linen personal carousel.
 
 ### Neutral
 - **Forest Deep** (`#141e17`) & **Forest Canopy** (`#1c2a20`): Primary dark viewing grounds for the Hero Stage, Story Band, Lightbox backdrop, and Footer colophon.

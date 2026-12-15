@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T16:02:00Z",
+  "generatedAt": "2026-12-15T16:10:00Z",
   "title": "Design System: Vuyfoto Photography Portfolio",
   "extensions": {
     "colorMeta": {
@@ -33,6 +33,12 @@
         "displayName": "Paper Warm",
         "canonical": "#f4ede2",
         "tonalRamp": ["#231913", "#45362c", "#6f5b4d", "#9a8576", "#c4b2a1", "#e2d6c3", "#eae0d0", "#f4ede2"]
+      },
+      "crimson-ink": {
+        "role": "secondary",
+        "displayName": "Crimson Ink",
+        "canonical": "#a33434",
+        "tonalRamp": ["#3d1010", "#5e1a1a", "#802626", "#a33434", "#bf4f4f", "#d67a7a", "#eab0b0", "#f8dddd"]
       }
     },
     "typographyMeta": {
