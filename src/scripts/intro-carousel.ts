@@ -1,8 +1,9 @@
 /**
- * Auto-sliding & Mouse/Touch Draggable 4-Photo Carousel
- * - Auto-advances smoothly every 4.2s (pauses on hover, drag, or focus; disabled under reduced motion)
+ * Auto-sliding, Edge-clickable & Mouse/Touch Draggable 8-Photo Carousel
+ * - Auto-advances smoothly every 3.8s (pauses only while actively dragging or tab is hidden)
+ * - Invisible left/right edge click zones navigate previous/next without visible buttons
  * - Supports live horizontal mouse & touch dragging with snap-to-slide threshold
- * - Syncs 4 interactive indicator dots below the frame
+ * - Syncs 8 interactive indicator dots below the frame
  */
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,13 +16,15 @@ function initIntroCarousel() {
   const track = root.querySelector<HTMLElement>('[data-carousel-track]');
   const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
   const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+  const prevZone = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const nextZone = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
 
   if (!viewport || !track || slides.length === 0) return;
 
   const total = slides.length;
+  const intervalMs = prefersReducedMotion ? 4800 : 3800;
   let current = 0;
   let autoTimer = 0;
-  let paused = false;
 
   // Drag state
   let pointerActive = false;
@@ -30,6 +33,8 @@ function initIntroCarousel() {
   let startY = 0;
   let deltaX = 0;
   let horizontalLocked = false;
+  let suppressClick = false;
+  let suppressTimer = 0;
 
   const updateDots = () => {
     for (let i = 0; i < dots.length; i++) {
@@ -53,13 +58,13 @@ function initIntroCarousel() {
   };
 
   const startAuto = () => {
-    if (prefersReducedMotion || paused || total <= 1) return;
+    if (total <= 1 || document.hidden) return;
     stopAuto();
     autoTimer = window.setInterval(() => {
-      if (!pointerActive && !paused) {
+      if (!pointerActive && !document.hidden) {
         goTo(current + 1);
       }
-    }, 4200);
+    }, intervalMs);
   };
 
   // Interactive dots
@@ -70,22 +75,26 @@ function initIntroCarousel() {
     });
   }
 
-  // Pause auto-slide while hovered or focused
-  root.addEventListener('mouseenter', () => {
-    paused = true;
-    stopAuto();
-  });
-  root.addEventListener('mouseleave', () => {
-    paused = false;
+  // Invisible left & right edge click zones
+  prevZone?.addEventListener('click', () => {
+    if (suppressClick) return;
+    goTo(current - 1);
     startAuto();
   });
-  root.addEventListener('focusin', () => {
-    paused = true;
-    stopAuto();
-  });
-  root.addEventListener('focusout', () => {
-    paused = false;
+
+  nextZone?.addEventListener('click', () => {
+    if (suppressClick) return;
+    goTo(current + 1);
     startAuto();
+  });
+
+  // Pause auto-slide only when browser tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAuto();
+    } else {
+      startAuto();
+    }
   });
 
   // Mouse & touch horizontal dragging
@@ -106,9 +115,10 @@ function initIntroCarousel() {
     const dy = e.clientY - startY;
 
     if (!horizontalLocked) {
-      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
       if (e.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx)) {
         pointerActive = false;
+        startAuto();
         return;
       }
       horizontalLocked = true;
@@ -137,6 +147,12 @@ function initIntroCarousel() {
       } else {
         goTo(current);
       }
+
+      suppressClick = true;
+      if (suppressTimer) window.clearTimeout(suppressTimer);
+      suppressTimer = window.setTimeout(() => {
+        suppressClick = false;
+      }, 80);
     }
 
     startAuto();

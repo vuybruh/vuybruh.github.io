@@ -153,6 +153,19 @@ const picks = [
                 </div>
               ))}
             </div>
+
+            <button
+              type="button"
+              class="carousel-edge-zone carousel-edge-prev"
+              data-carousel-prev
+              aria-label="Previous photo"
+            ></button>
+            <button
+              type="button"
+              class="carousel-edge-zone carousel-edge-next"
+              data-carousel-next
+              aria-label="Next photo"
+            ></button>
           </div>
         </div>
 
@@ -455,6 +468,45 @@ const picks = [
     object-fit: cover;
     pointer-events: none;
     display: block;
+  }
+
+  /* Invisible left & right edge click zones (no visible buttons) */
+  .carousel-edge-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    z-index: 3;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .carousel-edge-prev {
+    left: 0;
+  }
+
+  .carousel-edge-next {
+    right: 0;
+  }
+
+  .carousel-edge-zone:focus {
+    outline: none;
+  }
+
+  .carousel-edge-zone:focus-visible {
+    outline: 2px solid var(--color-amber-sun);
+    outline-offset: -3px;
+  }
+
+  .carousel-viewport.is-dragging .carousel-edge-zone {
+    cursor: grabbing;
   }
 
   /* 8 Dots Indicator Below (Warm Cedar / Deep Pine on Light Linen) */
