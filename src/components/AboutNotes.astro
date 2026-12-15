@@ -109,9 +109,16 @@ import { SITE } from '../data/site';
 
   .notes-actions {
     margin-top: var(--space-6);
-    display: flex;
-    flex-wrap: wrap;
+    display: inline-grid;
+    grid-template-columns: 1fr;
     gap: var(--space-3);
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .notes-actions > a {
+    width: 100%;
+    justify-content: center;
   }
 
   .notes-list {
