@@ -15,9 +15,11 @@ const reelItems = FEATURED_REEL.map((entry) => {
   const photo = photosById.get(entry.id);
   if (!photo) return null;
   const concept = conceptMap.get(photo.concept);
+  const ratio = Number((photo.width / photo.height).toFixed(4));
   return {
     ...entry,
     photo,
+    ratio,
     conceptEn: concept?.titleEn ?? '',
   };
 }).filter((item): item is NonNullable<typeof item> => item !== null);
@@ -48,7 +50,7 @@ const LOOP_COPIES = [0, 1, 2];
         {LOOP_COPIES.map((copyIdx) => (
           <div class="reel-set" data-reel-set={copyIdx} aria-hidden={copyIdx > 0 ? 'true' : undefined}>
             {rowOne.map((item) => (
-              <article class={`reel-card is-${item.photo.orientation}`}>
+              <article class="reel-card" style={`--ar: ${item.ratio};`}>
                 <button
                   type="button"
                   class="reel-frame img-skeleton-dark"
@@ -86,7 +88,7 @@ const LOOP_COPIES = [0, 1, 2];
         {LOOP_COPIES.map((copyIdx) => (
           <div class="reel-set" data-reel-set={copyIdx} aria-hidden={copyIdx > 0 ? 'true' : undefined}>
             {rowTwo.map((item) => (
-              <article class={`reel-card is-${item.photo.orientation}`}>
+              <article class="reel-card" style={`--ar: ${item.ratio};`}>
                 <button
                   type="button"
                   class="reel-frame img-skeleton-dark"
@@ -180,9 +182,10 @@ const LOOP_COPIES = [0, 1, 2];
   }
 
   .reel-ribbons {
+    --reel-height: clamp(230px, 24vw, 310px);
     display: flex;
     flex-direction: column;
-    gap: clamp(2rem, 3.8vw, 3.25rem);
+    gap: clamp(2rem, 3.6vw, 3rem);
   }
 
   .reel-row-wrap {
@@ -204,41 +207,32 @@ const LOOP_COPIES = [0, 1, 2];
 
   .reel-row {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     width: max-content;
     will-change: transform;
   }
 
   .reel-set {
     display: flex;
-    align-items: flex-end;
-    gap: clamp(1.1rem, 2.2vw, 2rem);
-    padding-right: clamp(1.1rem, 2.2vw, 2rem);
+    align-items: flex-start;
+    gap: clamp(1rem, 2vw, 1.85rem);
+    padding-right: clamp(1rem, 2vw, 1.85rem);
     flex-shrink: 0;
   }
 
+  /* Equal height across every photo, width strictly derived from original aspect ratio (--ar) */
   .reel-card {
     flex: 0 0 auto;
+    width: calc(var(--reel-height) * var(--ar));
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .reel-card.is-landscape {
-    width: clamp(290px, 31vw, 430px);
-  }
-
-  .reel-card.is-portrait {
-    width: clamp(210px, 20vw, 275px);
-  }
-
-  .reel-card.is-cinema {
-    width: clamp(330px, 38vw, 520px);
+    gap: 0.65rem;
   }
 
   .reel-frame {
     display: block;
     width: 100%;
+    height: var(--reel-height);
     padding: 0;
     border: 1px solid rgba(244, 237, 226, 0.14);
     border-radius: var(--radius-sm);
@@ -255,7 +249,7 @@ const LOOP_COPIES = [0, 1, 2];
 
   .reel-frame img {
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
     pointer-events: none;
     transition: transform var(--dur-slow) var(--ease-expo-out);
@@ -265,37 +259,31 @@ const LOOP_COPIES = [0, 1, 2];
     transform: scale(1.035);
   }
 
-  .reel-card.is-landscape .reel-frame img {
-    aspect-ratio: 3 / 2;
-  }
-
-  .reel-card.is-portrait .reel-frame img {
-    aspect-ratio: 2 / 3;
-  }
-
-  .reel-card.is-cinema .reel-frame img {
-    aspect-ratio: 2.08 / 1;
-  }
-
   .reel-meta {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding-inline: 0.1rem;
+    min-width: 0;
   }
 
   .reel-card-title {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 300;
     font-style: italic;
     color: var(--color-linen-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .reel-card-concept {
     font-size: var(--text-xs);
     color: var(--color-sage-mist);
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   @media (max-width: 900px) {
@@ -305,13 +293,12 @@ const LOOP_COPIES = [0, 1, 2];
       gap: var(--space-3);
     }
 
-    .reel-card.is-landscape,
-    .reel-card.is-cinema {
-      width: 74vw;
+    .reel-ribbons {
+      --reel-height: 210px;
     }
 
-    .reel-card.is-portrait {
-      width: 54vw;
+    .reel-card-title {
+      font-size: 1rem;
     }
   }
 </style>
