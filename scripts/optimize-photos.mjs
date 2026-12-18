@@ -30,6 +30,7 @@ const SUPPORTED_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 // Automatic mapping from shooting date (YYYY-MM-DD) to concept slug.
 // You can add new shoot dates here or override individual filenames in PHOTO_CONCEPT_OVERRIDES.
 const DATE_TO_CONCEPT = {
+  '2026-12-16': 'sunlit-grove',
   '2026-12-13': 'dappled-canopy',
   '2026-12-12': 'amber-room',
   '2026-11-22': 'meadow-guitar',
@@ -101,22 +102,43 @@ async function main() {
   await fs.mkdir(FULL_DIR, { recursive: true });
 
   const entries = await fs.readdir(INPUT_DIR, { withFileTypes: true });
-  const files = entries
-    .filter((e) => e.isFile() && SUPPORTED_EXT.has(path.extname(e.name).toLowerCase()))
-    .map((e) => e.name)
-    .sort((a, b) => a.localeCompare(b));
+  const sourceItems = [];
 
-  console.log(`Found ${files.length} source photos in photo/`);
+  for (const entry of entries) {
+    if (entry.isFile() && SUPPORTED_EXT.has(path.extname(entry.name).toLowerCase())) {
+      sourceItems.push({
+        filename: entry.name,
+        srcPath: path.join(INPUT_DIR, entry.name),
+        folderDate: null,
+      });
+    } else if (entry.isDirectory() && entry.name.toLowerCase() !== 'me') {
+      const subDir = path.join(INPUT_DIR, entry.name);
+      const subEntries = await fs.readdir(subDir, { withFileTypes: true });
+      const folderDate = /^\d{4}-\d{2}-\d{2}$/.test(entry.name) ? entry.name : null;
+      for (const sub of subEntries) {
+        if (sub.isFile() && SUPPORTED_EXT.has(path.extname(sub.name).toLowerCase())) {
+          sourceItems.push({
+            filename: sub.name,
+            srcPath: path.join(subDir, sub.name),
+            folderDate,
+          });
+        }
+      }
+    }
+  }
+
+  sourceItems.sort((a, b) => a.filename.localeCompare(b.filename));
+
+  console.log(`Found ${sourceItems.length} source photos in photo/ (including concept folders)`);
 
   const photos = [];
   const activeSlugs = new Set();
 
-  for (let idx = 0; idx < files.length; idx++) {
-    const filename = files[idx];
+  for (let idx = 0; idx < sourceItems.length; idx++) {
+    const { filename, srcPath, folderDate } = sourceItems[idx];
     const slug = toSlug(filename);
     activeSlugs.add(`${slug}.webp`);
 
-    const srcPath = path.join(INPUT_DIR, filename);
     const thumbPath = path.join(THUMB_DIR, `${slug}.webp`);
     const fullPath = path.join(FULL_DIR, `${slug}.webp`);
 
@@ -169,8 +191,14 @@ async function main() {
       fullMeta = { width: info.width ?? fullMeta.width, height: info.height ?? fullMeta.height };
     }
 
-    const { isoDate, displayDate } = formatDateParts(exif?.DateTimeOriginal);
-    const concept = PHOTO_CONCEPT_OVERRIDES[filename] ?? DATE_TO_CONCEPT[isoDate] ?? 'dappled-canopy';
+    const { isoDate: exifIsoDate, displayDate: exifDisplayDate } = formatDateParts(exif?.DateTimeOriginal);
+    const isoDate = exif?.DateTimeOriginal ? exifIsoDate : (folderDate ?? exifIsoDate);
+    const displayDate = exif?.DateTimeOriginal
+      ? exifDisplayDate
+      : folderDate
+        ? folderDate.split('-').reverse().join('.')
+        : exifDisplayDate;
+    const concept = PHOTO_CONCEPT_OVERRIDES[filename] ?? DATE_TO_CONCEPT[isoDate] ?? (folderDate ? DATE_TO_CONCEPT[folderDate] : null) ?? 'dappled-canopy';
 
     photos.push({
       id: slug,
@@ -194,8 +222,8 @@ async function main() {
       iso: exif?.ISO ? `ISO ${exif.ISO}` : '',
     });
 
-    if ((idx + 1) % 10 === 0 || idx === files.length - 1) {
-      console.log(`Processed ${idx + 1}/${files.length} photos...`);
+    if ((idx + 1) % 10 === 0 || idx === sourceItems.length - 1) {
+      console.log(`Processed ${idx + 1}/${sourceItems.length} photos...`);
     }
   }
 

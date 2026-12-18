@@ -6,6 +6,7 @@
  */
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CYCLE_INTERVAL_MS = prefersReducedMotion ? 1150 : 900;
 
 function initAlbumPreviews() {
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-album-card]'));
@@ -64,27 +65,23 @@ function initAlbumPreviews() {
 
     const startCycle = () => {
       preloadAll();
-      if (prefersReducedMotion) return;
       stopCycle();
       // Quickly advance to frame 2 so hover feedback feels immediate, then glide through the rest
       timerId = window.setInterval(() => {
         if (!pointerControlled) {
           showIndex(activeIdx + 1);
         }
-      }, 900);
+      }, CYCLE_INTERVAL_MS);
     };
 
     card.addEventListener('mouseenter', () => {
       pointerControlled = false;
       preloadAll();
-      if (!prefersReducedMotion) {
-        showIndex(1);
-        startCycle();
-      }
+      showIndex(1);
+      startCycle();
     });
 
     card.addEventListener('mousemove', (e) => {
-      if (prefersReducedMotion) return;
       const rect = card.getBoundingClientRect();
       const relX = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / Math.max(1, rect.width)));
       const targetIdx = Math.floor(relX * urls.length);
@@ -103,7 +100,7 @@ function initAlbumPreviews() {
 
     card.addEventListener('focus', () => {
       preloadAll();
-      if (!prefersReducedMotion) startCycle();
+      startCycle();
     });
 
     card.addEventListener('blur', () => {

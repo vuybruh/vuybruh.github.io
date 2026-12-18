@@ -1,4 +1,5 @@
 export type CoverStyle =
+  | 'sunlit-monograph'
   | 'canopy-editorial'
   | 'walnut-mat'
   | 'vinyl-obi'
@@ -12,7 +13,7 @@ export interface AlbumLayoutConfig {
   /** Column span on the 12-column desktop exhibition grid (e.g. 12 = 1-col, 7/5 = 2-col, 4 = 3-col). */
   cols: 4 | 5 | 6 | 7 | 12;
   /** Landscape-only or square proportion (never portrait). */
-  shape: 'wide' | 'square' | 'landscape' | 'cinema';
+  shape: 'wide' | 'square' | 'landscape' | 'cinema' | 'feature';
   /** Individual graphic cover treatment for this album. */
   coverStyle: CoverStyle;
 }
@@ -33,9 +34,25 @@ export interface FeaturedFrameConfig {
   titleEn: string;
 }
 
-// 8 curated concept albums arranged in a custom multi-rhythm 12-column grid:
-// Row 1 (2 cols): 7 + 5  |  Row 2 (3 cols): 4 + 4 + 4  |  Row 3 (1 col): 12  |  Row 4 (2 cols): 5 + 7
+// 9 curated concept albums arranged in a custom multi-rhythm 12-column grid:
+// Row 1 (1 col): 12  |  Row 2 (2 cols): 7 + 5  |  Row 3 (3 cols): 4 + 4 + 4  |  Row 4 (1 col): 12  |  Row 5 (2 cols): 5 + 7
 export const CONCEPTS: ConceptMeta[] = [
+  {
+    slug: 'sunlit-grove',
+    titleEn: 'Sunlit Grove',
+    shortNote: 'Soft afternoon halation across emerald lawns, a cream knit cardigan beneath leafy branches, and quiet blossoms in warm sun.',
+    dateLabel: '16 · 12 · 2026',
+    tone: 'meadow',
+    coverId: 'dsc05231-edited',
+    previewIds: [
+      'dsc05231-edited',
+      'dsc05213-edited',
+      'dsc05225-edited',
+      'dsc05245-edited',
+      'dsc05304-edited',
+    ],
+    layout: { cols: 12, shape: 'feature', coverStyle: 'sunlit-monograph' },
+  },
   {
     slug: 'dappled-canopy',
     titleEn: 'Dappled Canopy',
@@ -181,15 +198,15 @@ export const HERO_FRAMES = {
   },
 } as const;
 
-// 12 standout frames for the infinite draggable & scroll-driven featured ribbons.
+// 12 standout frames for the infinite draggable & scroll-driven featured ribbons (representing all 9 concepts).
 export const FEATURED_REEL: FeaturedFrameConfig[] = [
+  { id: 'dsc05213-edited', titleEn: 'Sunlit Foliage' },
   { id: 'dsc05036-edited', titleEn: 'Canopy Light' },
-  { id: 'dsc04874-edited', titleEn: 'Moss Hollow' },
   { id: 'dsc04756', titleEn: 'Amber Afternoon' },
   { id: 'dsc00011-edited', titleEn: 'Into Tall Grass' },
   { id: 'dsc04210-edited', titleEn: 'Midnight Flash' },
   { id: 'dsc01118-edited', titleEn: 'Resting in Quiet' },
-  { id: 'dsc04789-edited', titleEn: 'Walnut Mirror' },
+  { id: 'dsc05231-edited', titleEn: 'Branch & Sunbeam' },
   { id: 'dsc00341-edited', titleEn: 'Open Field' },
   { id: 'dsc04797-edited', titleEn: 'Wooden Gambit' },
   { id: 'dsc04547-edited', titleEn: 'Sunlit Clover' },
